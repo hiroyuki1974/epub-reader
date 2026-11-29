@@ -24,6 +24,9 @@ jobs:
           echo 'add5abfbef0df621a104a83f2bf79235c0e5bf3bfd0004e292755a99e938e77e  /tmp/release.zip' | sha256sum -c -
           mkdir -p site
           unzip -q /tmp/release.zip index.html manifest.json sw.js 'icons/*' -d site
+          python3 patches/pwa2.py site
+          echo 'c1fd355a12547a0960ba527018d178c3e5d64d1ea90c7ff930123dd444f9e625  site/index.html' | sha256sum -c -
+          echo '23f8a16fda2f3683e57efa0b17d8f73b4eddb1f3c084977cd1e2dcd87995c672  site/sw.js' | sha256sum -c -
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
