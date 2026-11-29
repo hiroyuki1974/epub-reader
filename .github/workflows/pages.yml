@@ -33,6 +33,9 @@ jobs:
           python3 patches/pwa4.py site
           echo 'bc6e4da22755e3d65c5edde2fc7d1ab650e8b066e2ef95af08c947705f950019  site/index.html' | sha256sum -c -
           echo '3bb6e75b7aa148a6acdd4a501d491965dd1345c28a4569d3965fa5db3b9a29b9  site/sw.js' | sha256sum -c -
+          python3 patches/pwa5.py site
+          echo '58ff90a3195259f9c8a50bcbc3efbd3813ee2ddaa1235890c7dcc0dd19caba08  site/index.html' | sha256sum -c -
+          echo '27873b879f66995ed6eaa9ae28788de1bd7fe9909f4c0f16200e0c26c6c6e4d7  site/sw.js' | sha256sum -c -
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
