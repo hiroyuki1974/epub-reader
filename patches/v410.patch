@@ -1,0 +1,107 @@
+--- a/index.html
++++ b/index.html
+@@ -7,13 +7,13 @@
+ <meta name="theme-color" content="#f5f0e6">
+ <meta name="application-name" content="電子書籍リーダー">
+ <meta name="apple-mobile-web-app-title" content="電子書籍リーダー">
+-<meta name="epub-reader-pwa-version" content="4.9">
++<meta name="epub-reader-pwa-version" content="4.10">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="default">
+ <link rel="manifest" href="./manifest.json">
+ <link rel="apple-touch-icon" href="./icons/icon-192.png">
+ <link rel="icon" type="image/png" href="./icons/icon-192.png">
+-<title>電子書籍リーダー v4.9</title>
++<title>電子書籍リーダー v4.10</title>
+ <!-- Noto Serif CJK JP font subset; copyright 2010-2012 Google Corporation
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ 
+@@ -916,7 +916,8 @@
+ body[data-device="iphone"] #libraryRecentItems .recentBook{flex-basis:104px;width:104px;min-width:104px;height:146px;}
+ body[data-device="iphone"] #libraryRecentItems .recentTitle{font-size:14px;line-height:1.48;}
+ body[data-device="iphone"] .libraryManage input{font-size:16px;min-height:44px;}
+-body[data-device="iphone"] .libraryFilters button{font-size:14px;padding:9px 13px;}
++body[data-device="iphone"] .libraryFilters{gap:4px;}
++body[data-device="iphone"] .libraryFilters button{font-size:13px;padding:8px 8px;}
+ body[data-device="iphone"] .libraryOptions.compactShelfToolbar select{font-size:14px;min-height:42px;height:42px;}
+ body[data-device="iphone"] .libraryOptions.compactShelfToolbar .libraryFolderActions button{font-size:14px;min-height:42px;}
+ body[data-device="iphone"] #libraryCount{font-size:13px;}
+@@ -972,7 +973,7 @@
+ #readerMenu #quickLayoutDiagnosis{flex:0 0 auto;min-width:0;font-size:10px;min-height:32px;padding:5px 7px}
+ #readerMenu #quickTheme{flex:1 1 auto;min-width:0}
+ #pwa-status,#pwa-settings-status{font-size:12px;line-height:1.5;margin:5px 0;overflow-wrap:anywhere}
+-#manageOpen{font-size:14px;min-height:35px;padding:4px 10px}
++#manageOpen{font-size:14px;min-height:35px;padding:4px 10px;background:var(--tool);color:var(--ink);border:1px solid var(--line);border-radius:6px}
+ #toolEntry{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:4px 0}
+ #shelfTools{position:fixed;inset:0;z-index:1000;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));font:16px/1.55 sans-serif;overflow-wrap:anywhere}
+ #shelfTools[hidden]{display:none!important}
+@@ -1024,7 +1025,7 @@
+   <strong>電子書籍リーダー</strong>
+   <p>本棚からEPUBを選んで読書を始めます。</p>
+   <button id="emptyLoad" class="primary">本棚を開く</button>
+-  <p style="font-size:13px;opacity:.72">v4.9 ｜ 2026-12-30 ｜ DRMなしのEPUB向け</p>
++  <p style="font-size:13px;opacity:.72">v4.10 ｜ 2026-12-30 ｜ DRMなしのEPUB向け</p>
+ </div>
+   </main>
+   <footer id="footer">
+@@ -1050,7 +1051,7 @@
+   </div>
+   <section id="layoutDiagnosisOverlay" hidden aria-label="組版診断結果" role="dialog" aria-modal="true">
+     <div id="layoutDiagnosisCard">
+-      <h2>組版診断（v4.9）</h2>
++      <h2>組版診断（v4.10）</h2>
+       <p>現在のページで上段が途中で終わる理由を確認します。データは端末内で表示するだけで、外部へ送信しません。</p>
+       <pre id="layoutDiagnosisText"></pre>
+       <div class="layoutDiagnosisActions"><button id="layoutDiagnosisCopy" type="button">診断結果をコピー</button><button id="layoutDiagnosisClose" type="button">閉じる</button></div>
+@@ -1070,7 +1071,7 @@
+ <header><strong id="readingHeading"></strong><button id="closeReading">閉じる</button></header><div id="readingContent"></div></section>
+ <section id="libraryOverlay" role="dialog" aria-label="本棚" aria-modal="true">
+   <div id="libraryHead">
+-    <h1>本棚 <small>v4.9</small></h1>
++    <h1>本棚 <small>v4.10</small></h1>
+     <div class="libraryHeadControls">
+       <time id="libraryClock" class="libraryClock" aria-label="現在時刻" role="timer">--:--</time>
+       <details id="libraryInfoMenu" class="libraryInfoMenu">
+@@ -1110,7 +1111,7 @@
+       <button type="button" class="active" data-status="all">すべて</button>
+       <button type="button" data-status="reading">読書中</button>
+       <button type="button" data-status="unread">未読</button>
+-      <button type="button" data-status="finished">読了</button><button type="button" data-status="star">★ お気に入り</button>
++      <button type="button" data-status="finished">読了</button><button type="button" data-status="star">★お気に入り</button>
+     </div>
+     <div class="libraryOptions compactShelfToolbar" aria-label="分類・並び順・フォルダ開閉">
+       <label><span class="srOnly">分類</span><select id="libraryGroupBy" aria-label="分類"><option value="all">一覧</option><option value="author">著者別</option><option value="series">シリーズ別</option><option value="folder" selected>フォルダ別</option></select></label>
+@@ -1121,19 +1122,19 @@
+       </div>
+     </div>
+     <div id="toolEntry"><div id="libraryCount">0冊</div><button id="stats48">読書統計</button><button id="manageOpen">本棚を整理</button></div>
++    <div id="libraryList"><p class="libraryEmpty">本棚は空です。上のボタンからEPUBを追加してください。</p></div>
++    <button type="button" id="libraryMore" hidden>さらに40冊表示</button>
++  </div>
++</section>
+ <section id="shelfTools" hidden role="dialog" aria-label="本棚を整理">
+ <div class="toolBar"><strong style="flex:1">本棚を整理</strong><button id="manageClose">閉じる</button></div>
+ <div class="toolBar"><button data-page="move">名前変更</button><button data-page="dup">重複候補</button><button data-page="list">複数選択</button><button data-page="log">更新結果</button><button data-page="backup">記録の保存・復元</button></div>
+ <div class="toolBar"><small id="bookBytes" style="flex:1"></small><button id="undoLast" disabled>直前を戻す</button></div>
+ <div id="toolStatus" role="status"></div><div id="toolPane"></div></section>
+-    <div id="libraryList"><p class="libraryEmpty">本棚は空です。上のボタンからEPUBを追加してください。</p></div>
+-    <button type="button" id="libraryMore" hidden>さらに40冊表示</button>
+-  </div>
+-</section>
+ <div id="sheetBackdrop">
+   <div id="sheet" class="bigPreview" role="dialog" aria-modal="true" aria-label="読書設定">
+     <div id="sheetTop">
+-      <div class="settingRow" style="margin-bottom:8px"><h2 id="sheetTitle">表示設定 <small style="font-weight:normal;font-size:13px">v4.9</small></h2><button class="subtle" id="closeSettings">完了</button></div>
++      <div class="settingRow" style="margin-bottom:8px"><h2 id="sheetTitle">表示設定 <small style="font-weight:normal;font-size:13px">v4.10</small></h2><button class="subtle" id="closeSettings">完了</button></div>
+       <div class="settingRow"><button class="subtle" id="updateApp" type="button">アプリ更新</button><span id="pwa-settings-status" role="status"></span></div>
+       <div id="settingsDeviceStatus" role="group" aria-label="現在時刻と端末情報">
+         <span class="deviceClockCaption">現在時刻</span><strong id="settingsCurrentTime" aria-label="現在時刻">--:--</strong>
+@@ -2570,7 +2571,7 @@
+  if(!t)return "本文のページ分割情報がありません。本を開いてから実行してください。";
+  const toPos=p=>p?`${p.chapter+1}章/${p.offset}`:"本の終わり";
+  const labels={"next-spine-does-not-fit":"次の本文ファイルが追加不可","measurement-judged-band-full":"計測上は満杯（本文ファイル途中）","epub-authored-paragraph-boundary":"原本の段落末で切替（短い残りを防止）","book-end":"本の終わり","96-spine-safety-limit":"96ファイル制限","crossed-spine":"次の本文ファイルへ移行","spine-boundary-page-break":"XHTML境界で改ページ（仕様どおり）"};
+- const lines=[`組版診断 v4.9`, `表示端末: ${resolvedDeviceProfile()}`,`組版: ${activeLayout}`,`文字: ${settings.fontSize}px  行間: ${settings.lineHeight}  段落間: ${settings.paragraphGap}px`, `ページ開始: ${toPos(t.start)}`];
++ const lines=[`組版診断 v4.10`, `表示端末: ${resolvedDeviceProfile()}`,`組版: ${activeLayout}`,`文字: ${settings.fontSize}px  行間: ${settings.lineHeight}  段落間: ${settings.paragraphGap}px`, `ページ開始: ${toPos(t.start)}`];
+  for(let i=0;i<t.bands.length;i++){
+   const b=t.bands[i],g=diagnosticGeometry(b.band);
+   lines.push(``,`${i===0?(activeLayout==="vertical"?"上段":"一段"):"下段"}: ${g.textWidth}/${g.boxWidth}px (${g.fillPct}%)`, `表示文字数: ${g.textChars}  幅: ${g.scrollWidth}/${g.clientWidth}`, `結果: ${labels[b.stop]||b.stop}`,`開始→終了: ${toPos(b.start)} → ${toPos(b.end)}`, `処理本文ファイル数: ${b.steps.length}`);
