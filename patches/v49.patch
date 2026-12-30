@@ -1,0 +1,1170 @@
+--- a/index.html
++++ b/index.html
+@@ -8,5 +8,5 @@
+ <meta name="application-name" content="電子書籍リーダー">
+ <meta name="apple-mobile-web-app-title" content="電子書籍リーダー">
+-<meta name="epub-reader-pwa-version" content="4.4-PWA.5">
++<meta name="epub-reader-pwa-version" content="4.9">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="default">
+@@ -14,5 +14,5 @@
+ <link rel="apple-touch-icon" href="./icons/icon-192.png">
+ <link rel="icon" type="image/png" href="./icons/icon-192.png">
+-<title>電子書籍リーダー v4.4-PWA.5</title>
++<title>電子書籍リーダー v4.9</title>
+ <!-- Noto Serif CJK JP font subset; copyright 2010-2012 Google Corporation
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+@@ -401,5 +401,7 @@
+ .libraryFolderActions button{border:1px solid var(--line);color:var(--ink);background:var(--tool);border-radius:7px;padding:5px 9px;font-size:12px;min-height:30px}
+ .libraryFolderSection{margin:0;padding:0}
+-.libraryFolderHeading{margin:5px 0 0;padding:0}
++.libraryFolderHeading{margin:5px 0 0;padding:0;display:flex;align-items:stretch}
++.libraryFolderHeading .libraryFolderToggle{flex:1}
++.libraryFolderRemove{flex:none;font-size:13px;padding:0 9px;min-height:36px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:6px}
+ .libraryFolderHeading:first-child,.libraryFolderSection:first-child .libraryFolderHeading{margin-top:1px}
+ .libraryFolderToggle{display:flex;align-items:center;width:100%;height:31px;text-align:left;min-width:0;gap:6px;border:0;border-bottom:1px solid var(--line);padding:0 5px;background:var(--tool);color:var(--ink);font-weight:600;font-size:12.5px;cursor:pointer;border-radius:3px}
+@@ -971,4 +973,35 @@
+ #readerMenu #quickTheme{flex:1 1 auto;min-width:0}
+ #pwa-status,#pwa-settings-status{font-size:12px;line-height:1.5;margin:5px 0;overflow-wrap:anywhere}
++#manageOpen{font-size:14px;min-height:35px;padding:4px 10px}
++#toolEntry{display:flex;justify-content:space-between;align-items:center;gap:4px;margin:4px 0}
++#shelfTools{position:fixed;inset:0;z-index:1000;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));font:16px/1.55 sans-serif;overflow-wrap:anywhere}
++#shelfTools[hidden]{display:none!important}
++#toolPane{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain}
++#shelfTools button,#shelfTools select,#shelfTools textarea,#shelfTools input{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:7px;max-width:100%;padding:7px;box-sizing:border-box;margin:2px 0}
++#shelfTools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
++#shelfTools button:disabled{opacity:.45}
++#shelfTools select,#shelfTools textarea,#shelfTools input:not([type=checkbox]){width:100%;display:block;margin-bottom:10px}
++#shelfTools input[type=checkbox]{width:21px;height:21px;vertical-align:middle;margin-right:9px}
++.toolBar{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
++#toolPane .toolBar{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line)}
++.toolRow{display:block;padding:10px 0;border-bottom:1px solid var(--line)}
++.toolRow small{display:block;margin-left:30px}
++#toolStatus{font-weight:bold;max-height:18vh;overflow:auto}
++#readerMenu #tools48{display:flex;flex-wrap:wrap;flex-basis:100%;gap:6px}#readerMenu{max-height:62vh;overflow:auto}#readerMenu #tools48 button{min-width:max-content}
++#tools48 button:disabled{opacity:.45}
++#readingTools[hidden]{display:none!important}
++#readingTools{position:fixed;inset:0;z-index:9;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:14px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(14px,env(safe-area-inset-bottom));font:16px/1.55 sans-serif;overflow-wrap:anywhere}
++#readingContent{min-height:0;overflow:auto;flex:1;padding:12px 2px 32px}
++#readingTools header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px}
++#readingTools button,#readingTools input,#stats48{font:inherit;border:1px solid var(--line);background:var(--tool);color:var(--ink);border-radius:6px;padding:8px 10px;min-height:40px}
++#readingTools input{background:var(--bg);display:block;width:100%;box-sizing:border-box;margin:10px 0}
++.mark48{display:flex;gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:center}
++.mark48 button:first-child{flex:1;text-align:left;white-space:normal;overflow-wrap:anywhere;min-width:0}
++#stats48{font-size:14px;min-height:35px;padding:4px 9px}
++#toolEntry{flex-wrap:wrap}
++#toolEntry #libraryCount{flex:1 1 125px}
++body[data-device="boox-go7"] #readingTools{font-size:21px}
++.libraryFilters{flex-wrap:wrap}
++#readerMenu>button{min-width:max-content}
+ </style>
+ </head>
+@@ -991,5 +1024,5 @@
+   <p>本棚からEPUBを選んで読書を始めます。</p>
+   <button id="emptyLoad" class="primary">本棚を開く</button>
+-  <p style="font-size:13px;opacity:.72">v4.4-PWA.5 ｜ 2026-11-22 ｜ DRMなしのEPUB向け</p>
++  <p style="font-size:13px;opacity:.72">v4.9 ｜ 2026-12-30 ｜ DRMなしのEPUB向け</p>
+ </div>
+   </main>
+@@ -1013,8 +1046,9 @@
+     <button type="button" id="quickNormal">通常表示</button>
+     <button type="button" id="quickClose" aria-label="メニューを閉じる">✕</button>
++    <div id="tools48"><button id="quickMarks">しおり</button><button id="quickReturn">移動前に戻る</button><button id="quickStar">☆ お気に入り</button></div>
+   </div>
+   <section id="layoutDiagnosisOverlay" hidden aria-label="組版診断結果" role="dialog" aria-modal="true">
+     <div id="layoutDiagnosisCard">
+-      <h2>組版診断（v4.4-PWA.5）</h2>
++      <h2>組版診断（v4.9）</h2>
+       <p>現在のページで上段が途中で終わる理由を確認します。データは端末内で表示するだけで、外部へ送信しません。</p>
+       <pre id="layoutDiagnosisText"></pre>
+@@ -1032,7 +1066,9 @@
+   </div>
+ </div>
++<section id="readingTools" role="dialog" aria-modal="true" aria-labelledby="readingHeading" hidden>
++<header><strong id="readingHeading"></strong><button id="closeReading">閉じる</button></header><div id="readingContent"></div></section>
+ <section id="libraryOverlay" role="dialog" aria-label="本棚" aria-modal="true">
+   <div id="libraryHead">
+-    <h1>本棚 <small>v4.4-PWA.5</small></h1>
++    <h1>本棚 <small>v4.9</small></h1>
+     <div class="libraryHeadControls">
+       <time id="libraryClock" class="libraryClock" aria-label="現在時刻" role="timer">--:--</time>
+@@ -1074,5 +1110,5 @@
+       <button type="button" data-status="reading">読書中</button>
+       <button type="button" data-status="unread">未読</button>
+-      <button type="button" data-status="finished">読了</button>
++      <button type="button" data-status="finished">読了</button><button type="button" data-status="star">★ お気に入り</button>
+     </div>
+     <div class="libraryOptions compactShelfToolbar" aria-label="分類・並び順・フォルダ開閉">
+@@ -1084,5 +1120,10 @@
+       </div>
+     </div>
+-    <div id="libraryCount">0冊</div>
++    <div id="toolEntry"><div id="libraryCount">0冊</div><button id="stats48">読書統計</button><button id="manageOpen">本棚を整理</button></div>
++<section id="shelfTools" hidden role="dialog" aria-label="本棚を整理">
++<div class="toolBar"><strong style="flex:1">本棚を整理</strong><button id="manageClose">閉じる</button></div>
++<div class="toolBar"><button data-page="move">名前変更</button><button data-page="dup">重複候補</button><button data-page="list">複数選択</button><button data-page="log">更新結果</button><button data-page="backup">記録の保存・復元</button></div>
++<div class="toolBar"><small id="bookBytes" style="flex:1"></small><button id="undoLast" disabled>直前を戻す</button></div>
++<div id="toolStatus" role="status"></div><div id="toolPane"></div></section>
+     <div id="libraryList"><p class="libraryEmpty">本棚は空です。上のボタンからEPUBを追加してください。</p></div>
+     <button type="button" id="libraryMore" hidden>さらに40冊表示</button>
+@@ -1092,5 +1133,5 @@
+   <div id="sheet" class="bigPreview" role="dialog" aria-modal="true" aria-label="読書設定">
+     <div id="sheetTop">
+-      <div class="settingRow" style="margin-bottom:8px"><h2 id="sheetTitle">表示設定 <small style="font-weight:normal;font-size:13px">v4.4-PWA.5</small></h2><button class="subtle" id="closeSettings">完了</button></div>
++      <div class="settingRow" style="margin-bottom:8px"><h2 id="sheetTitle">表示設定 <small style="font-weight:normal;font-size:13px">v4.9</small></h2><button class="subtle" id="closeSettings">完了</button></div>
+       <div class="settingRow"><button class="subtle" id="updateApp" type="button">アプリ更新</button><span id="pwa-settings-status" role="status"></span></div>
+       <div id="settingsDeviceStatus" role="group" aria-label="現在時刻と端末情報">
+@@ -1458,5 +1499,5 @@
+  catch(_){settingsBatteryRequestPending=false;showSettingsBattery();}
+ }
+-function sheet(show){
++function sheet(show){if(show&&book)tick48(true);
+  $("sheetBackdrop").style.display=show?"block":"none";
+  if(show){
+@@ -1464,4 +1505,5 @@
+   if(settingsStatusTimer===null)settingsStatusTimer=setInterval(updateSettingsStatus,10000);
+  }else if(settingsStatusTimer!==null){clearInterval(settingsStatusTimer);settingsStatusTimer=null;}
++ if(!show&&book)resume48();
+ }
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("sheetBackdrop").style.display==="block")updateSettingsStatus();});
+@@ -1487,6 +1529,8 @@
+  $("progressPanel").setAttribute("aria-hidden","true");
+  if(readerMenuStatusTimer!==null){clearInterval(readerMenuStatusTimer);readerMenuStatusTimer=null;}
++ if(typeof resume48==="function"&&book)resume48();
+ }
+ function showReaderMenu(){
++ tick48(true);menu48();
+  updateReaderMenuStatus();
+  $("readerMenu").classList.add("visible");
+@@ -1540,7 +1584,7 @@
+  const frac=fractionAtPosition(current),desc=progressDescription(frac);
+  input.value=String(Math.round(frac*1000));
+- $("progressChapter").textContent=desc.text;
++ $("progressChapter").textContent=chapterName(current.chapter);
+  $("progressPercent").textContent=desc.percent;
+- $("progressHint").textContent="スライドして移動先を選択";
++ $("progressHint").textContent=chapterLeft();
+ }
+ // Some EPUBs list an empty navigation document, title page, or other blank
+@@ -1612,5 +1656,5 @@
+    pageStartHistory=[{...current}];pageHistoryIndex=0;renderedEnd=null;
+    const rendered=await renderPage();
+-   if(!rendered)throw Error("移動した位置を表示できませんでした");
++   if(!rendered)throw Error("移動した位置を表示できませんでした");rememberJump(previous);
+  }catch(e){
+    // Preserve the last successfully displayed page; never strand the reader.
+@@ -1635,7 +1679,7 @@
+ $("progressStart").addEventListener("click",()=>seekFraction(0));
+ $("progressEnd").addEventListener("click",()=>seekFraction(0.999));
+-function closeToc(){$("tocBackdrop").style.display="none"}
++function closeToc(){$("tocBackdrop").style.display="none";if(book)resume48()}
+ async function showToc(){
+-  hideReaderMenu();sheet(false);
++  hideReaderMenu();sheet(false);tick48(true);
+   $("tocBackdrop").style.display="block";
+   $("tocBookName").textContent=book?.title||"";
+@@ -1666,6 +1710,5 @@
+     const tokens=await ensureTokens(entry.chapter);
+     const offset=entry.fragment && tokens.anchors && Object.prototype.hasOwnProperty.call(tokens.anchors,entry.fragment)?tokens.anchors[entry.fragment]:0;
+-    current={chapter:entry.chapter,offset};pageStartHistory=[{...current}];pageHistoryIndex=0;renderedEnd=null;
+-    closeToc();hideReaderMenu();await renderPage();
++    await go48({chapter:entry.chapter,offset});
+   }catch(e){toast("目次への移動に失敗しました: "+e.message)}
+ }
+@@ -2527,5 +2570,5 @@
+  const toPos=p=>p?`${p.chapter+1}章/${p.offset}`:"本の終わり";
+  const labels={"next-spine-does-not-fit":"次の本文ファイルが追加不可","measurement-judged-band-full":"計測上は満杯（本文ファイル途中）","epub-authored-paragraph-boundary":"原本の段落末で切替（短い残りを防止）","book-end":"本の終わり","96-spine-safety-limit":"96ファイル制限","crossed-spine":"次の本文ファイルへ移行","spine-boundary-page-break":"XHTML境界で改ページ（仕様どおり）"};
+- const lines=[`組版診断 v4.4-PWA.5`, `表示端末: ${resolvedDeviceProfile()}`,`組版: ${activeLayout}`,`文字: ${settings.fontSize}px  行間: ${settings.lineHeight}  段落間: ${settings.paragraphGap}px`, `ページ開始: ${toPos(t.start)}`];
++ const lines=[`組版診断 v4.9`, `表示端末: ${resolvedDeviceProfile()}`,`組版: ${activeLayout}`,`文字: ${settings.fontSize}px  行間: ${settings.lineHeight}  段落間: ${settings.paragraphGap}px`, `ページ開始: ${toPos(t.start)}`];
+  for(let i=0;i<t.bands.length;i++){
+   const b=t.bands[i],g=diagnosticGeometry(b.band);
+@@ -2618,5 +2661,5 @@
+     $("title").textContent=book.title;
+     $("position").textContent=`${pageHistoryIndex+1}ページ目（試作） · ${current.chapter+1}/${book.chapters.length}章`;
+-    savePos();
++    savePos();resume48();
+     updateProgressUI();
+     if($("sheetBackdrop").style.display==="block")refreshLivePreview();
+@@ -2657,4 +2700,5 @@
+ $("nextBtn").onclick=goNext;$("prevBtn").onclick=goPrev;
+ window.addEventListener("keydown",e=>{
++  if(!$("readingTools").hidden){if(e.key==="Escape")closePanel48();return}
+   if(!$("noteDialogBackdrop").hidden){
+     if(e.key==="Escape"){e.preventDefault();closeNotePopup();}
+@@ -2805,5 +2849,5 @@
+ $("nextBtn").onclick=()=>edgeTurn(true);
+ $("prevBtn").onclick=()=>edgeTurn(false);
+-function isModalOpen(){return !$("noteDialogBackdrop").hidden||$("sheetBackdrop").style.display==="block"||$("tocBackdrop").style.display==="block"}
++function isModalOpen(){return !$("readingTools").hidden||!$("noteDialogBackdrop").hidden||$("sheetBackdrop").style.display==="block"||$("tocBackdrop").style.display==="block"}
+ function indicator(s){const el=$("pinchIndicator");el.textContent=s;el.style.display="block"}
+ function hideIndicator(){$("pinchIndicator").style.display="none"}
+@@ -2893,5 +2937,5 @@
+   $("noteDialogContent").replaceChildren();
+   if(notePreviousFocus?.isConnected)notePreviousFocus.focus({preventScroll:true});
+-  notePreviousFocus=null;
++  notePreviousFocus=null;if(book)resume48();
+ }
+ function plainNoteText(node){
+@@ -3016,5 +3060,5 @@
+  else{if($("readerMenu").classList.contains("visible"))hideReaderMenu();else showReaderMenu()}
+ });
+-function loadBook(parsed,key){closeNotePopup();book=parsed;lastFileKey=key;current={chapter:0,offset:0};pageHistoryIndex=0;
++function loadBook(parsed,key){jumps=[];dirty48=0;clock48=0;closeNotePopup();book=parsed;lastFileKey=key;current={chapter:0,offset:0};pageHistoryIndex=0;
+   let saved=null;try{saved=JSON.parse(localStorage.getItem("tategaki2-pos:"+key)||"null")}catch{}
+   if(saved&&Number.isSafeInteger(saved.chapter)&&Number.isSafeInteger(saved.offset)&&saved.chapter>=0&&saved.chapter<book.chapters.length&&saved.offset>=0)current=saved;
+@@ -3112,4 +3156,56 @@
+ function saveFolderExpansion(){try{localStorage.setItem(FOLDER_EXPAND_KEY,JSON.stringify([...expandedFolders]))}catch{}}
+ function librarySafeTitle(f){return String(f||"無題").replace(/\.epub$/i,"").trim()||"無題"}
++// Canonicalize comparisons without changing established catalog keys.
++function path481(value){
++ return String(value||"").normalize("NFC").replace(/\\/g,"/").split("/").filter(p=>p&&p!==".").join("/");
++}
++function key481(id){return path481(id)}
++const spare481="tategaki2-history481:",pending481="__tategaki_pending_481__";
++function shadow481(id){
++ try{const x=JSON.parse(localStorage.getItem(spare481+id)||"null");return x&&x.id===id&&x.reader48&&validExtra(x.reader48)?x:null}catch{return null}
++}
++function save481(r,archived=false){
++ if(!r.reader48)return;
++ try{
++  const k=spare481+r.id,a=extras(r);
++  if(!a.star&&!a.done&&!a.marks.length&&!Object.keys(a.days).length&&!a.manual){localStorage.removeItem(k);return}
++  localStorage.setItem(k,JSON.stringify({id:r.id,title:r.title,reader48:a,archived}));
++ }catch{ $("libraryImportProgress").textContent="補助記録を保存できません。読書記録をJSONで保存してください。"}
++}
++function archives481(){
++ const live=new Set(libraryRows.map(r=>r.id)),out=[];
++ try{for(let i=0;i<localStorage.length;i++){
++  const k=localStorage.key(i);if(!k?.startsWith(spare481))continue;
++  const id=k.slice(spare481.length);if(live.has(id))continue;
++  const r=shadow481(id);if(r?.archived)out.push(r);
++ }}catch{}
++ return out;
++}
++// Large actions retain existing book records without fetching their Blobs.
++// Only purge entries still absent from catalog, inside a single transaction.
++function pendingWork481(tx,expected=null,newMarker=null){
++ const books=tx.objectStore("books"),cat=tx.objectStore("catalog");
++ const request=books.get(pending481);
++ request.onsuccess=()=>{
++  const prior=request.result;
++  if(expected&&prior?.token!==expected){tx.abort();return}
++  if(prior&&!expected){
++   for(const id of prior.ids){
++    const check=cat.getKey(id);
++    check.onsuccess=()=>{if(check.result===undefined)books.delete(id)};
++   }
++  }
++  if(newMarker)books.put(newMarker);else if(prior)books.delete(pending481);
++ };
++}
++function purge481(){
++ if(!libraryDurable)return;
++ return new Promise((resolve,reject)=>{
++  const tx=libraryDb.transaction(["books","catalog"],"readwrite");
++  tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||Error("一時保存を整理できません"));
++  pendingWork481(tx);
++ });
++}
++
+ function shelfKey(name,size,mtime,folder){return [folder,name,size,mtime].join("::")}
+ function formatBytes(bytes){return bytes<1024*1024?`${Math.max(1,Math.round(bytes/1024))}KB`:`${(bytes/1024/1024).toFixed(1)}MB`}
+@@ -3122,5 +3218,5 @@
+  publisher:r.publisher||"",subjects:r.subjects||"",filename:r.filename||"",folder:r.folder||"読み込んだ本",
+  size:r.size||0,mtime:r.mtime||0,importedAt:r.importedAt||0,lastReadAt:r.lastReadAt||0,
+- progress:r.progress||0,finished:!!r.finished,metadataScanned:!!r.metadataScanned
++ reader48:r.reader48,progress:r.progress||0,finished:!!r.finished,metadataScanned:!!r.metadataScanned
+ }}
+ function dbOpen(){return new Promise((resolve,reject)=>{let req;
+@@ -3182,7 +3278,11 @@
+  catch(e){console.warn(e);libraryDurable=false;libraryDb=null;libraryRows=Array.from(temporaryLibrary.values(),catalogFromLegacy)}}
+  else libraryRows=Array.from(temporaryLibrary.values(),catalogFromLegacy);
+- libraryRows=libraryRows.filter(r=>!deletedShelfIds.has(r.id));shelfStatus();renderRecentShelf();renderShelf(true);
++ for(const r of libraryRows){
++  if(!r.reader48)r.reader48=shadow481(r.id)?.reader48;
++  if(r.reader48&&JSON.stringify(shadow481(r.id)?.reader48)!==JSON.stringify(r.reader48))save481(r);
++ }
++ shelfStatus();libraryRows=libraryRows.filter(r=>!deletedShelfIds.has(r.id));renderRecentShelf();renderShelf(true);
+ }
+-function shelfReadStatus(r){return r.finished||r.progress>=.995?"finished":r.lastReadAt?"reading":"unread"}
++function shelfReadStatus(r){return r.finished?"finished":r.reader48?.manual||(r.progress>=.995?"finished":r.lastReadAt?"reading":"unread")}
+ function labelReadStatus(r){return shelfReadStatus(r)==="finished"?"読了":shelfReadStatus(r)==="reading"?`読書中 ${Math.round((r.progress||0)*100)}%`:"未読"}
+ // v3.9: 'hide from recent' is NOT a book deletion and does not erase reading progress.
+@@ -3219,4 +3319,5 @@
+ }
+ $("libraryRecentClear").addEventListener("click",clearRecentDisplay);
++if(!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...nodes){this.textContent="";this.append(...nodes)};
+ function renderRecentShelf(){
+  const recent=libraryRows.filter(recentVisible).sort((a,b)=>b.lastReadAt-a.lastReadAt).slice(0,10);
+@@ -3229,5 +3330,5 @@
+   btn.className="recentBook";btn.type="button";
+   btn.title=r.title;btn.setAttribute("aria-label",`「${r.title}」を読む`);
+-  const name=document.createElement("span");name.className="recentTitle";name.textContent=r.title;
++  const name=document.createElement("span");name.className="recentTitle";name.textContent=(r.reader48?.star?"★ ":"")+r.title;
+   btn.append(name);
+   btn.addEventListener("click",()=>openShelfBook(r.id));
+@@ -3250,5 +3351,5 @@
+  const words=query.split(/\s+/).filter(Boolean);
+  const rows=libraryRows.filter(r=>{
+-  if(libraryStatusFilter!=="all"&&shelfReadStatus(r)!==libraryStatusFilter)return false;
++  if(libraryStatusFilter==="star"?!r.reader48?.star:libraryStatusFilter!=="all"&&shelfReadStatus(r)!==libraryStatusFilter)return false;
+   if(!words.length)return true;
+   const text=searchNorm([r.title,r.author,r.series,r.publisher,r.subjects,r.filename,r.folder].join(" "));
+@@ -3264,5 +3365,5 @@
+  const titleButton=document.createElement("button");titleButton.type="button";titleButton.className="libraryBookTitleButton";
+  titleButton.setAttribute("aria-label",r.title+"を読む");titleButton.title=r.title;
+- const name=document.createElement("span");name.className="libraryBookTitleText";name.textContent=r.title;
++ const name=document.createElement("span");name.className="libraryBookTitleText";name.textContent=(r.reader48?.star?"★ ":"")+r.title;
+  titleButton.append(name);
+  const status=shelfReadStatus(r);
+@@ -3285,17 +3386,12 @@
+  const read=document.createElement("button");read.type="button";read.className="libraryRead";read.textContent="読む";
+  read.addEventListener("click",()=>openShelfBook(r.id));
+- const mark=document.createElement("button");mark.type="button";mark.textContent=r.finished?"読書中に戻す":"読了にする";
+- mark.setAttribute("aria-label",r.title+(r.finished?"を読書中に戻す":"を読了にする"));
+- mark.addEventListener("click",async()=>{
+-  if(libraryImporting)return;
+-  if(r.finished){r.finished=false;r.progress=Math.min(r.progress||0,.99)}
+-  else{r.finished=true;r.progress=1;r.lastReadAt=r.lastReadAt||Date.now()}
+-  try{await saveCatalogRow(r);renderRecentShelf();renderShelf(false)}
+-  catch(e){console.warn(e);$("libraryImportProgress").textContent="読書状態を保存できませんでした"}
+- });
++ const mark=button48(actions,status==="finished"?"読書中に戻す":"読了にする",()=>status48(r,status==="finished"?"reading":"finished"));
++ const unread=button48(actions,"未読に戻す",()=>status48(r,"unread"));unread.disabled=status==="unread";
++ const star=button48(actions,r.reader48?.star?"★ 解除":"☆ お気に入り",()=>star48(r));
++ meta2.textContent+="　しおり "+extras(r).marks.length+"件"+(extras(r).done?"　読了 "+extras(r).done:"");
+  const del=document.createElement("button");del.type="button";del.className="libraryDelete";del.textContent="削除";
+  del.setAttribute("aria-label",r.title+"を本棚から削除");
+  del.addEventListener("click",()=>deleteShelfBook(r));
+- actions.append(read,mark,del);popup.append(heading,meta1,meta2,actions);
++ actions.append(read,mark,unread,star,del);popup.append(heading,meta1,meta2,actions);
+  details.append(summary,popup);
+  details.addEventListener("toggle",()=>{
+@@ -3354,4 +3450,9 @@
+     heading.append(toggle);section.append(heading);
+     if(expanded){
++     const remove=document.createElement("button");
++     remove.type="button";remove.className="libraryFolderRemove";remove.textContent="本棚から外す";
++     remove.setAttribute("aria-label",name+" を本棚から外す");
++     remove.onclick=()=>removeShelfFolder(name);
++     heading.append(remove);
+      for(const row of rows){section.append(bookRow(row));shown++}
+     }
+@@ -3396,8 +3497,13 @@
+  if(!document.hidden && !$("libraryOverlay").hidden)updateShelfClock();
+ });
+-function showLibrary(){hideReaderMenu();$("libraryInfoMenu").open=false;$("libraryOverlay").hidden=false;startShelfClock();$("libraryClose").disabled=!book;
++function showLibrary(){hideReaderMenu();tick48(true);$("libraryInfoMenu").open=false;$("libraryOverlay").hidden=false;startShelfClock();$("libraryClose").disabled=!book;
+  if(!libraryImporting){$("libraryFolderHint").hidden=true;$("libraryImportBar").hidden=true;clearTimeout(importInfoTimer)}
+  refreshShelf()}
+-function hideLibrary(){if(!book)return;$("libraryOverlay").hidden=true;stopShelfClock()}
++function hideLibrary(){if(!book)return;
++ const r=activeRow();
++ if(r&&extras(r).manual==="unread"){
++  r.reader48={...extras(r),manual:""};r.lastReadAt=Date.now();flush48();
++ }
++ $("libraryOverlay").hidden=true;stopShelfClock();resume48()}
+ $("libraryClose").onclick=hideLibrary;
+ document.addEventListener("pointerdown",event=>{
+@@ -3439,5 +3545,5 @@
+  const named=Array.from(files||[]).find(f=>/\.epub$/i.test(f.name)&&f.webkitRelativePath);
+  if(!named)return "";
+- return String(named.webkitRelativePath).split("/")[0].slice(0,120);
++ return path481(named.webkitRelativePath).split("/")[0].slice(0,120);
+ }
+ function showFolderUpdateHint(){
+@@ -3483,5 +3589,5 @@
+  try{
+   let handle=ref.handle;
+-  if(ref.path?.length){for(const dir of ref.path.slice(0,-1))handle=await handle.getDirectoryHandle(dir);handle=await handle.getFileHandle(ref.path.at(-1));}
++  if(ref.path?.length){for(const dir of ref.path.slice(0,-1))handle=await handle.getDirectoryHandle(dir);handle=await handle.getFileHandle(ref.path[ref.path.length-1]);}
+   return await handle.getFile();
+  }catch(e){throw Error("外部メモリ上のEPUBを開けません。SDカードの接続を確認するか、原本を再指定してください。 "+e.message);}
+@@ -3496,4 +3602,5 @@
+ }
+ async function chooseExternalShelf(folderWanted){
++ if(!shelfReady||toolBusy||removingFolder||!mgr.hidden)return;
+  if(libraryImporting||libraryResetting)return;
+  if(!libraryDurable){$("libraryImportProgress").textContent="本棚の永続保存領域を利用できません。コピーや移行は行いません。";return;}
+@@ -3521,5 +3628,6 @@
+ }
+ async function registerExternalShelf(entries){
+- if(libraryImporting||libraryResetting||!libraryDurable)return;
++ if(libraryImporting||libraryResetting||!libraryDurable||!shelfReady||!mgr.hidden||removingFolder||toolBusy)return;
++ updateLog=[];
+  libraryImporting=true;libraryCancelRequested=false;
+  clearTimeout(catalogSaveTimer);clearTimeout(importInfoTimer);clearTimeout(folderHintTimer);
+@@ -3530,12 +3638,15 @@
+  let count=0,added=0,migrated=0,relinked=0,failed=0,ambiguous=0;
+  try{
++  await purge481();remember(null);
++  const linkedThisRun=new Set();
+   for await(const entry of entries){
+    if(libraryCancelRequested)break;
+    count++;$("libraryImportProgress").textContent=`外部EPUBを確認中 ${count}冊（移行${migrated}冊・追加${added}冊）`;
+    try{
++    const folder=path481(entry.folder)||"読み込んだ本";
+     const file=await externalFile(entry.ref);
+     if(!/\.epub$/i.test(file.name)||file.name!==entry.filename||!file.size||file.size>110*1024*1024)throw Error("対象外またはサイズ不正");
+     const sha=await digestEPUB(file);
+-    const candidates=libraryRows.filter(r=>r.filename===file.name&&r.size===file.size);
++    const candidates=libraryRows.filter(r=>r.filename.normalize("NFC")===file.name.normalize("NFC")&&r.size===file.size);
+     let matches=[];
+     for(const row of candidates){
+@@ -3545,12 +3656,15 @@
+     }
+     // Prefer the matching directory if duplicate filenames/content exist.
+-    if(matches.length>1){const sameFolder=matches.filter(r=>r.folder===entry.folder);if(sameFolder.length===1)matches=sameFolder;}
+-    if(matches.length>1){ambiguous++;continue;}
++    if(matches.length>1){const sameFolder=matches.filter(r=>path481(r.folder)===folder);if(sameFolder.length===1)matches=sameFolder;}
++    if(matches.length>1){ambiguous++;updateLog.push("候補が複数　"+folder+"/"+file.name);continue;}
+     const prior=matches[0]||null;
+-    const id=prior?.id||shelfKey(file.name,file.size,file.lastModified,entry.folder);
++    const id=prior?.id||shelfKey(file.name.normalize("NFC"),file.size,file.lastModified,folder);
++    if(linkedThisRun.has(id)){ambiguous++;updateLog.push("同じ本を指定済み　"+folder+"/"+file.name);continue}
++    // Directory picks follow a verified move. Single-file picks retain the shelf label.
++    const target=entry.ref.path?.length?folder:prior?.folder||folder;
+     // An ID collision with different bytes must never replace an existing book.
+-    if(!prior&&libraryRows.some(r=>r.id===id)){ambiguous++;continue;}
++    if(!prior&&libraryRows.some(r=>key481(r.id)===key481(id))){ambiguous++;updateLog.push("同一IDで内容が異なるため保留　"+folder+"/"+file.name);continue;}
+     const metadata=prior||await scanEPUBMetadata(file);
+-    const meta={...metadata,id,filename:file.name,folder:prior?.folder||entry.folder,size:file.size,mtime:prior?.mtime??file.lastModified,
++    const meta={...metadata,id,filename:file.name,folder:target,reader48:prior?.reader48||shadow481(id)?.reader48,size:file.size,mtime:prior?.mtime??file.lastModified,
+      importedAt:prior?.importedAt||Date.now(),lastReadAt:prior?.lastReadAt||0,progress:prior?.progress||0,finished:!!prior?.finished,metadataScanned:true,
+      externalRef:entry.ref,externalDigest:sha,externalMtime:file.lastModified};
+@@ -3558,11 +3672,13 @@
+     // either record. Failed writes leave existing copied books unchanged.
+     await dbWritePair({...meta},meta);
++    save481(meta);linkedThisRun.add(id);
++    updateLog.push((!prior?"追加":prior.folder!==target?"分類変更（"+prior.folder+"）":prior.externalRef?"再接続":"外部へ移行")+"　"+target+"/"+file.name);
+     if(prior){if(prior.externalRef)relinked++;else migrated++;Object.assign(prior,meta);}
+     else{added++;libraryRows.push(meta);}
+     deletedShelfIds.delete(id);
+-   }catch(e){console.warn("外部EPUB登録失敗",entry.filename,e);failed++;}
++   }catch(e){updateLog.push("登録失敗　"+entry.filename+"　"+e.message);console.warn("外部EPUB登録失敗",entry.filename,e);failed++;}
+    if(count%5===0)await new Promise(resolve=>setTimeout(resolve,0));
+   }
+- }catch(e){console.warn("外部フォルダ取得失敗",e);failed++;}
++ }catch(e){updateLog.push("フォルダ取得失敗　"+e.message);console.warn("外部フォルダ取得失敗",e);failed++;}
+  finally{
+   libraryImporting=false;$("importFolder").disabled=false;$("importFiles").disabled=false;$("libraryClose").disabled=!book;
+@@ -3571,4 +3687,5 @@
+  await refreshShelf();
+  $("libraryImportProgress").textContent=`${libraryCancelRequested?"中断":"外部参照登録完了"}：新規${added}冊・本体コピー解除${migrated}冊・再接続${relinked}冊・照合保留${ambiguous}冊・失敗${failed}冊。未照合の本は変更していません。`;
++ updateLog.unshift($("libraryImportProgress").textContent);
+ }
+ 
+@@ -3608,8 +3725,10 @@
+ }
+ async function importShelf(files){
++ if(removingFolder||toolBusy||!mgr.hidden||!shelfReady)return;
++ updateLog=[];
+  if(libraryImporting||libraryResetting)return;
+  if(externalShelfMode()){$("libraryImportProgress").textContent="BOOXでは本体コピーを行いません。外部EPUBを指定してください。";return;}
+  const epubFiles=Array.from(files||[]).filter(f=>/\.epub$/i.test(f.name));
+- if(!epubFiles.length){$("libraryFolderHint").hidden=true;$("libraryImportProgress").textContent="EPUBファイルが見つかりませんでした。";return}
++ if(!epubFiles.length){updateLog.push("EPUBなし");$("libraryFolderHint").hidden=true;$("libraryImportProgress").textContent="EPUBファイルが見つかりませんでした。";return}
+  // Remember the label only; NEVER store Android file handles or permission
+  // tokens in this reader. The native launcher owns SAF grants and picker.
+@@ -3621,4 +3740,5 @@
+  }
+  libraryImporting=true;libraryCancelRequested=false;
++ try{await purge481();remember(null)}catch(e){libraryImporting=false;$("libraryImportProgress").textContent="整理できませんでした。"+e.message;return}
+  clearTimeout(importInfoTimer);clearTimeout(folderHintTimer);
+  $("libraryFolderHint").hidden=false;
+@@ -3626,12 +3746,17 @@
+  $("importFolder").disabled=true;$("importFiles").disabled=true;$("libraryCancel").hidden=false;$("libraryCancel").disabled=false;
+  let added=0,repaired=0,skipped=0,failed=0,canceled=false;
+- const known=new Set(libraryRows.map(r=>r.id));
++ const known=new Set(libraryRows.map(r=>r.id)),aliases=new Map();
++ function registerAlias(id){const k=key481(id);aliases.set(k,aliases.has(k)&&aliases.get(k)!==id?null:id)}
++ for(const id of known)registerAlias(id);
+  try{
+   for(let i=0;i<epubFiles.length;i++){
+    if(libraryCancelRequested){canceled=true;break}
+-   const f=epubFiles[i],folder=(f.webkitRelativePath||"").split("/").slice(0,-1).join("/")||"読み込んだ本";
++   const f=epubFiles[i],folder=path481(f.webkitRelativePath).split("/").slice(0,-1).join("/")||"読み込んだ本";
+    $("libraryImportProgress").textContent=`書誌情報を取得中 ${i+1}/${epubFiles.length}冊（登録済み${added}冊）`;
+-   const id=shelfKey(f.name,f.size,f.lastModified,folder);
+-   if(f.size>110*1024*1024){failed++;continue}
++   const canonical=shelfKey(f.name.normalize("NFC"),f.size,f.lastModified,folder);
++   const id=known.has(canonical)?canonical:aliases.get(canonical)||canonical;
++   const logItem=t=>updateLog.push(t+"　"+folder+"/"+f.name);
++   if(!known.has(canonical)&&aliases.get(canonical)===null){logItem("候補が複数のため保留");failed++;continue}
++   if(f.size>110*1024*1024){logItem("失敗（110MB超）");failed+=1;continue}
+    // v1.5 could save a virtual, empty File even after successfully reading its
+    // metadata. Do not skip the item merely because the catalog row exists.
+@@ -3641,7 +3766,7 @@
+     let saved;
+     try{saved=libraryDurable?await dbOne("books","readonly",s=>s.get(id)):temporaryLibrary.get(id)}
+-    catch(e){console.warn("登録済みの書籍確認に失敗",f.name,e);failed++;continue}
++    catch(e){console.warn("登録済みの書籍確認に失敗",f.name,e);logItem("確認失敗 "+e.message);failed+=1;continue}
+     const bytes=saved?.blob?.size;
+-    if(typeof bytes==="number"&&bytes>0&&bytes===f.size){skipped++;continue}
++    if(typeof bytes==="number"&&bytes>0&&bytes===f.size){logItem("登録済み");skipped++;continue}
+     oldMeta=libraryRows.find(r=>r.id===id)||null;
+     needsRepair=true;
+@@ -3661,5 +3786,5 @@
+     if(!actualFile.size || actualFile.size!==f.size)throw Error("EPUB本体のサイズが不正です");
+     metadata=await scanEPUBMetadata(actualFile);
+-   }catch(e){console.warn("書誌情報取得エラー",f.name,e);failed++;continue}
++   }catch(e){console.warn("書誌情報取得エラー",f.name,e);logItem("読込失敗 "+e.message);failed+=1;continue}
+    // Repair the EPUB payload, not the reader's existing catalog choices.
+    // Preserve prior title/author/grouping when an empty Blob is replaced.
+@@ -3669,11 +3794,12 @@
+     subjects:oldMeta.subjects||metadata.subjects
+    }:{};
+-   const meta={id,...metadata,...priorDetails,filename:f.name,folder,size:f.size,mtime:f.lastModified,
++   const meta={id,...metadata,...priorDetails,filename:oldMeta?.filename||f.name.normalize("NFC"),folder:oldMeta?.folder||folder,size:f.size,mtime:f.lastModified,
+     importedAt:oldMeta?.importedAt||Date.now(),lastReadAt:oldMeta?.lastReadAt||0,
+-    progress:oldMeta?.progress||0,finished:!!oldMeta?.finished,metadataScanned:true};
++    reader48:oldMeta?.reader48||shadow481(id)?.reader48,progress:oldMeta?.progress||0,finished:!!oldMeta?.finished,metadataScanned:true};
+    const record={...meta,blob:actualFile};
+    try{if(libraryDurable)await dbWritePair(record,meta);else temporaryLibrary.set(id,record)}
+-   catch(e){console.warn("本棚への保存失敗",e);failed++;continue}
+-   deletedShelfIds.delete(id);known.add(id);
++   catch(e){console.warn("本棚への保存失敗",e);logItem("保存失敗 "+e.message);failed+=1;continue}
++   deletedShelfIds.delete(id);known.add(id);registerAlias(id);save481(meta);
++   logItem(needsRepair?"修復":libraryRows.some(r=>r.filename===f.name)?"追加（同名あり）":"追加");
+    if(needsRepair)repaired++;else added++;
+    if(i%5===4)await new Promise(resolve=>setTimeout(resolve,0));
+@@ -3685,5 +3811,6 @@
+  }
+  await refreshShelf();
+- $("libraryImportProgress").textContent=`${canceled?"中断しました。":"取り込み完了。"}追加${added}冊・修復${repaired}冊・重複${skipped}冊・失敗${failed}冊。正常な登録済み書籍はそのまま維持します。`;
++ $("libraryImportProgress").textContent=`${canceled?"中断しました。":"取り込み完了。"}追加${added}冊・修復${repaired}冊・重複${skipped}冊・失敗${failed}冊。詳細は「本棚を整理」→「更新結果」へ。`;
++ updateLog.unshift($("libraryImportProgress").textContent);
+ }
+ $("fileInput").addEventListener("change",e=>importShelf(e.target.files));
+@@ -3709,11 +3836,12 @@
+ let libraryResetting=false;
+ async function resetWholeShelf(){
++ if(removingFolder)return;
+  if(libraryResetting)return;
+  if(libraryImporting){$("libraryImportProgress").textContent="取り込み中は初期化できません。取り込み完了後に操作してください。";return}
+  const count=libraryRows.length;
+- const question=`この端末の本棚 ${count}冊をすべて削除しますか？\n\n「最近読んだ本」、各書籍の読書位置、書籍ごとの組版設定も消えます。\n端末内の元EPUBファイルと全体の表示設定は残ります。`;
++ const question=`この端末の本棚 ${count}冊をすべて削除しますか？\n\n「最近読んだ本」、しおり、お気に入り、統計、各書籍の読書位置、書籍ごとの組版設定も消えます。\n端末内の元EPUBファイルと全体の表示設定は残ります。`;
+  if(!confirm(question))return;
+  if(!confirm(`最終確認：本棚 ${count}冊と読書履歴を全件消去します。\nこの操作は元に戻せません。実行しますか？`))return;
+- libraryResetting=true;
++ libraryResetting=true;remember(null);
+  const button=$("libraryResetAll");button.disabled=true;
+  // A delayed progress save must not re-insert the currently open book.
+@@ -3729,5 +3857,5 @@
+    for(let i=0;i<localStorage.length;i++){
+     const k=localStorage.key(i);
+-    if(k&&(k.startsWith("tategaki2-pos:")||k.startsWith(BOOK_LAYOUT_PREFIX)))toRemove.push(k);
++    if(k&&(k.startsWith(spare481)||k.startsWith("tategaki2-pos:")||k.startsWith(BOOK_LAYOUT_PREFIX)))toRemove.push(k);
+    }
+    toRemove.push(FOLDER_EXPAND_KEY,"tategaki2-library-group-v0143",LIB_LAST_SELECTED_FOLDER_KEY,RECENT_HIDDEN_KEY);
+@@ -3735,5 +3863,5 @@
+   }catch(e){console.warn("読書位置の削除に失敗",e)}
+   deletedShelfIds.clear();libraryRows=[];temporaryLibrary.clear();
+-  recentHiddenBefore=0;recentHiddenStamp.clear();
++  updateLog=[];recentHiddenBefore=0;recentHiddenStamp.clear();
+   expandedFolders.clear();
+   lastSelectedFolder="";showFolderUpdateHint();
+@@ -3764,7 +3892,9 @@
+   if(libraryDurable)await dbOne("catalog","readwrite",store=>store.put(row));
+  else{const old=temporaryLibrary.get(row.id);if(old)temporaryLibrary.set(row.id,{...old,...row})}
++ save481(row);
+ }
+  async function openShelfBook(id){
+-  if(libraryImporting||deletedShelfIds.has(id))return;
++  if(libraryImporting||removingFolder||toolBusy||!mgr.hidden)return;
++  if(deletedShelfIds.has(id))return;
+   const r=libraryRows.find(r=>r.id===id);if(!r)return;
+  $("libraryImportProgress").textContent=`「${r.title}」を開いています…`;
+@@ -3788,4 +3918,6 @@
+   }
+    const b=await parseEPUB(file);if(deletedShelfIds.has(id))return;
++   const a=extras(r),d=day48();
++   r.reader48={...a,manual:a.manual==="unread"?"":a.manual,days:{...a.days,[d]:a.days[d]||0}};
+    loadBook(b,id);$("libraryOverlay").hidden=true;stopShelfClock();
+   let meta={};try{meta=opfMetadata(b.opf||parseXML("<metadata/>"),data.filename)}catch{}
+@@ -3797,31 +3929,542 @@
+  }catch(e){console.error(e);$("libraryImportProgress").textContent="開けませんでした："+e.message}
+ }
+-async function deleteShelfBook(r){
+- if(libraryImporting||deletedShelfIds.has(r.id))return;
+- if(!confirm(`本棚から「${r.title}」を削除しますか？\n「最近読んだ本」からも消えます。端末内の元ファイルは削除しません。`)){
+-  closeShelfSwipe();return;
+- }
+- deletedShelfIds.add(r.id);
+- if(lastFileKey===r.id){clearTimeout(catalogSaveTimer);lastFileKey=""}
++let removingFolder=false;
++let lastAction=null;
++function updateShelfInfo(){
++ const bytes=libraryRows.reduce((n,r)=>n+(Number(r.size)||0),0);
++ $("bookBytes").textContent=libraryRows.length+"冊・EPUB合計 約"+(bytes/1048576).toFixed(1)+" MB";
++ $("undoLast").disabled=!lastAction;
++}
++function remember(action){lastAction=action;updateShelfInfo()}
++async function directDrop(rows,question){
++ if(!rows.length||libraryImporting||libraryResetting||removingFolder||toolBusy||!mgr.hidden)return;
++ if(!confirm(question+"\n端末の原本と読書位置・組版設定は残ります。月別統計はこの端末に残ります。"))return;
++ removingFolder=true;
+  try{
+-  if(libraryDurable)await dbRemovePair(r.id);else temporaryLibrary.delete(r.id);
+-  try{localStorage.removeItem("tategaki2-pos:"+r.id)}catch{}
+-  libraryRows=libraryRows.filter(x=>x.id!==r.id);
+-  renderRecentShelf();renderShelf(false);
+-  await refreshShelf();
+-  $("libraryImportProgress").textContent=`「${r.title}」を本棚と最近読んだ本から削除しました。`;
+- }catch(e){
+-  deletedShelfIds.delete(r.id);
+-  await refreshShelf();
+-  $("libraryImportProgress").textContent="削除できませんでした："+e.message;
+- }
++  await commitShelf(rows,[],null,true);
++  $("libraryImportProgress").textContent=rows.length+"冊を外しました。「本棚を整理」から直前の操作を戻せます。";
++ }catch(e){$("libraryImportProgress").textContent="整理できませんでした。"+e.message}
++ finally{removingFolder=false}
++}
++async function removeShelfFolder(name){
++ const rows=libraryRows.filter(r=>displayGroup(r,"folder")===name);
++ const hidden=rows.length-visibleShelfRows.filter(r=>displayGroup(r,"folder")===name).length;
++ await directDrop(rows,"「"+name+"」直下の全"+rows.length+"冊を本棚から外しますか？ サブフォルダは残ります。"+(hidden>0?"\n絞り込みで非表示の"+hidden+"冊も含みます。":""));
++}
++async function deleteShelfBook(r){
++ closeShelfSwipe();
++ if(!deletedShelfIds.has(r.id))await directDrop([r],"「"+r.title+"」を本棚と最近読んだ本から外しますか？");
+ }
+ function scheduleCatalogProgressSave(){
+  if(libraryImporting||!lastFileKey||!book)return;
+  const r=libraryRows.find(x=>x.id===lastFileKey);if(!r)return;
++ if(r.reader48?.manual==="unread")return;
+  r.progress=fractionAtPosition(current);
++ if(r.progress>=.995&&!r.finished&&!r.reader48?.manual){r.finished=true;r.reader48={...extras(r),done:day48()}}
+  clearTimeout(catalogSaveTimer);
+- catalogSaveTimer=setTimeout(()=>{const updated={...r};saveCatalogRow(updated).catch(e=>console.warn("読書進捗を保存できません",e))},500);
++ catalogSaveTimer=setTimeout(()=>{if(!libraryRows.includes(r)||lastFileKey!==r.id)return;const updated={...r};saveCatalogRow(updated).catch(e=>console.warn("読書進捗を保存できません",e))},500);
++}
++// Shelf management. The existing EPUB store and catalog schema stay unchanged.
++const mgr=$("shelfTools"), pane=$("toolPane"), msg=$("toolStatus"), posPrefix="tategaki2-pos:";
++let toolBusy=false, updateLog=[], chosen=new Set(), shelfReady=false;
++function ui(parent,tag,text,action){
++ const e=document.createElement(tag);if(text!=null)e.textContent=text;
++ if(action){e.type="button";e.onclick=()=>toolRun(action)}
++ parent.append(e);return e;
++}
++async function toolRun(fn){
++ if(toolBusy||libraryImporting||libraryResetting||removingFolder)return;
++ toolBusy=true;msg.textContent="";
++ try{await fn()}catch(e){msg.textContent="処理できませんでした。"+e.message}
++ finally{toolBusy=false}
++}
++function toolPage(id){
++ if(toolBusy)return;
++ chosen.clear();msg.textContent="";pane.replaceChildren();pane.scrollTop=0;
++ for(const b of mgr.querySelectorAll("[data-page]"))b.setAttribute("aria-pressed",String(b.dataset.page===id));
++ if(id==="list"||id==="dup")selectPage(id==="dup");
++ if(id==="move")movePage();
++ if(id==="backup")backupPage();
++ if(id==="log"){
++  ui(pane,"p",updateLog.length?"今回の起動中の直近の取り込み結果です。":"まだ取り込み結果はありません。");
++  for(const line of updateLog)ui(pane,"div",line).className="toolRow";
++ }
++}
++$("manageOpen").onclick=()=>{
++ if(!shelfReady||libraryImporting||removingFolder||libraryResetting){$("libraryImportProgress").textContent="処理完了後に開いてください。";return}
++ if(lastFileKey){clearTimeout(catalogSaveTimer);const r=libraryRows.find(x=>x.id===lastFileKey);if(r)saveCatalogRow({...r}).catch(console.warn)}
++ updateShelfInfo();mgr.hidden=false;toolPage("move");
++};
++$("manageClose").onclick=()=>{if(!toolBusy){mgr.hidden=true;pane.replaceChildren();chosen.clear()}};
++mgr.onkeydown=e=>{e.stopPropagation();if(e.key==="Escape")$("manageClose").click()};
++for(const b of mgr.querySelectorAll("[data-page]"))b.onclick=()=>toolPage(b.dataset.page);
++function labelFor(r){
++ return r.folder+"/"+r.filename+" ｜ "+r.size+" B ｜ "+(r.mtime?new Date(r.mtime).toLocaleString("ja-JP"):"日時不明")+" ｜ "+Math.round(r.progress*100)+"%";
++}
++function reading(r){
++ const p=localStorage.getItem(posPrefix+r.id);
++ return {id:r.id,reader48:extras(r),progress:r.progress||0,finished:!!r.finished,lastReadAt:r.lastReadAt||0,layout:storedBookLayout(r.id),pos:p?JSON.parse(p):null};
++}
++function validState(x){
++ return x&&validExtra(x.reader48)&&typeof x.id==="string"&&Number.isFinite(x.progress)&&x.progress>=0&&x.progress<=1&&
++ typeof x.finished==="boolean"&&Number.isSafeInteger(x.lastReadAt)&&x.lastReadAt>=0&&x.lastReadAt<=8640000000000000&&
++ [null,"horizontal","vertical","vertical-one"].includes(x.layout)&&
++ (x.pos===null||(x.pos&&[x.pos.chapter,x.pos.offset].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)));
++}
++function hasReading(r){const s=reading(r);return !!(s.pos||s.layout||s.progress||s.lastReadAt||s.finished)}
++async function commitShelf(drop,changes,undo=null,archive=false){
++ const ids=new Set(drop.map(r=>r.id)),before=new Map(),updates=new Map();
++ const snapshot={removed:drop.map(r=>({...r})),payloads:new Map(),old:changes.map(([r])=>[{...r},reading(r)]),expanded:[...expandedFolders],after:[]};
++ const additions=undo?undo.removed:[];
++ const large=libraryDurable&&(drop.length>=100||drop.reduce((n,r)=>n+r.size,0)>=64*1024*1024);
++ if(large)snapshot.token=Date.now()+"-"+Math.random();
++ function write(k,v){
++  before.set(k,localStorage.getItem(k));
++  if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);
++ }
++ try{
++  for(const [r,x] of changes){
++   if(!validState(x)||ids.has(r.id)||updates.has(r.id))throw Error("読書記録を確認してください。");
++   const row={...r,reader48:x.reader48||r.reader48,progress:x.progress,lastReadAt:x.lastReadAt,finished:x.finished};
++   updates.set(r.id,row);
++   write(posPrefix+r.id,x.pos?JSON.stringify({chapter:x.pos.chapter,offset:x.pos.offset}):null);
++   write(BOOK_LAYOUT_PREFIX+r.id,x.layout);
++   snapshot.after.push(JSON.stringify(reading(row)));
++  }
++  if(libraryDurable)await new Promise((resolve,reject)=>{
++   const tx=libraryDb.transaction(["books","catalog"],"readwrite");
++   tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||Error("保存中断"));
++   try{
++    const books=tx.objectStore("books"),cat=tx.objectStore("catalog");
++    pendingWork481(tx,undo?.token,large?{id:pending481,token:snapshot.token,ids:[...ids]}:null);
++    for(const id of ids){
++     if(large){cat.delete(id);continue}
++     const req=books.get(id);
++     req.onsuccess=()=>{if(req.result)snapshot.payloads.set(id,req.result)};
++     books.delete(id);cat.delete(id);
++    }
++    for(const r of additions){
++     if(undo.payloads.has(r.id))books.add(undo.payloads.get(r.id));
++     cat.add(r);
++    }
++    for(const r of updates.values())cat.put(r);
++   }catch(e){tx.abort();reject(e)}
++  });
++  else{
++   for(const id of ids){snapshot.payloads.set(id,temporaryLibrary.get(id));temporaryLibrary.delete(id)}
++   for(const r of additions)temporaryLibrary.set(r.id,{...undo.payloads.get(r.id),...r});
++   for(const r of updates.values())temporaryLibrary.set(r.id,{...temporaryLibrary.get(r.id),...r});
++  }
++ }catch(e){
++  for(const [key,v] of before)try{if(v===null)localStorage.removeItem(key);else localStorage.setItem(key,v)}catch{}
++  throw e;
++ }
++ for(const r of drop)save481(r,archive);
++ for(const r of [...additions,...updates.values()])save481(r);
++ for(const id of ids)deletedShelfIds.add(id);
++ for(const r of additions)deletedShelfIds.delete(r.id);
++ if(ids.has(lastFileKey)||updates.has(lastFileKey)){
++  clearTimeout(catalogSaveTimer);lastFileKey="";renderSerial++;book=null;$("libraryClose").disabled=true;
++  $("topBand").replaceChildren();$("bottomBand").replaceChildren();$("empty").style.display="";
++ }
++ libraryRows=libraryRows.filter(r=>!ids.has(r.id)).map(r=>updates.get(r.id)||r).concat(additions);
++ if(undo)expandedFolders=new Set(undo.expanded);
++ const live=new Set(libraryRows.map(r=>r.folder));
++ for(const name of expandedFolders)if(!live.has(name)){expandedFolders.delete(name);}
++ remember(undo?null:snapshot);shelfStatus();saveFolderExpansion();chosen.clear();renderRecentShelf();renderShelf(false);
++}
++$("undoLast").onclick=()=>toolRun(async()=>{
++ const u=lastAction;if(!u)return;
++ const byID=new Map(libraryRows.map(r=>[r.id,r]));
++ if(u.removed.some(r=>byID.has(r.id))||u.old.some(([r],i)=>!byID.has(r.id)||JSON.stringify(reading(byID.get(r.id)))!==u.after[i]))
++  throw Error("整理後に読書記録が変わったため、上書きを中止しました。");
++ if(!confirm("直前の整理を取り消しますか？\n本棚に戻す本 "+u.removed.length+"冊 ／ 記録を戻す本 "+u.old.length+"冊"))return;
++ await commitShelf([],u.old,u);
++ pane.replaceChildren();movePage();
++ for(const b of mgr.querySelectorAll("[data-page]"))b.setAttribute("aria-pressed",String(b.dataset.page==="move"));
++ msg.textContent="直前の整理を取り消しました。";
++});
++function selectPage(dup){
++ const groups=new Map();
++ for(const r of libraryRows){
++  for(const key of ["file:"+searchNorm(r.filename),...(r.title?["title:"+searchNorm(r.title)+"|"+searchNorm(r.author)]:[])]){
++   if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);
++  }
++ }
++ if(dup){
++  const paths=new Map();
++  for(const r of libraryRows){
++   const path=path481(r.folder+"/"+r.filename);
++   if(!paths.has(path))paths.set(path,[]);paths.get(path).push(r);
++  }
++  const candidates=[...paths].filter(([,g])=>g.length>1);
++  if(candidates.length){
++   ui(pane,"strong","差し替え候補 "+candidates.length+"件");
++   ui(pane,"p","同じパスに複数の版があります。更新日時が新しい方を新版として提案します。日時が同じときは下の一覧から手動で選んでください。");
++   for(const [path,g] of candidates){
++    const group=ui(pane,"div",path);group.className="toolRow";
++    g.sort((a,b)=>b.mtime-a.mtime);
++    const newest=g[0];
++    if(!newest.mtime||newest.mtime===g[1].mtime){ui(group,"small","新旧を判定できません");continue}
++    ui(group,"small","新版候補　"+labelFor(newest));
++    for(const old of g.slice(1)){
++     ui(group,"small","旧版候補　"+labelFor(old));
++     ui(group,"button","この2冊の差し替えを確認",async()=>{
++      chosen.clear();chosen.add(old.id);chosen.add(newest.id);draw();
++      await replacePair(old,newest);
++     });
++    }
++   }
++  }
++ }
++ const rows=dup?[...new Set([...groups.values()].filter(g=>g.length>1).flat())]:libraryRows;
++ ui(pane,"p",dup?"同じファイル名、または同じ書名・著者の候補です。別の版も含みます。差し替えは旧版→新版の順に2冊を選択してください。":"外したい本を選択します。検索を変えても選択は残ります。");
++ const q=ui(pane,"input");q.type="search";q.placeholder="書名・著者・パスで検索";
++ const bar=ui(pane,"div");bar.className="toolBar";
++ const remove=ui(bar,"button","",async()=>{
++  const drop=rows.filter(r=>chosen.has(r.id));
++  if(!drop.length||!confirm("選択した"+drop.length+"冊を本棚から外しますか？ 月別統計はこの端末に残ります。 元ファイルは残ります。\n"+drop.slice(0,8).map(labelFor).join("\n")+(drop.length>8?"\nほか"+(drop.length-8)+"冊":"")))return;
++  await commitShelf(drop,[],null,true);pane.replaceChildren();selectPage(dup);msg.textContent=drop.length+"冊を外しました。";
++ });
++ ui(bar,"button","選択解除",()=>{chosen.clear();draw()});
++ const replace=ui(bar,"button","差し替え",async()=>{
++  const [a,b]=[...chosen].map(id=>rows.find(r=>r.id===id));
++  if(!a||!b||chosen.size!==2)return;
++  await replacePair(a,b);
++ });
++ async function replacePair(a,b){
++  if(!confirm("旧版を本棚から外し、新版を残しますか？\n旧版："+labelFor(a)+"\n新版："+labelFor(b)+"\n端末の原本は残ります。"))return;
++  const record={blob:await payload49(b)};
++  if(!record?.blob?.size||record.blob.size!==b.size)throw Error("新版の本体が不完全です。");
++  const parsed=await parseEPUB({name:b.filename,size:b.size,arrayBuffer:()=>record.blob.arrayBuffer()});
++  if(parsed.chapters.some(ch=>!parsed.zip.file(ch.path)))throw Error("新版の本文ファイルが不足しています。");
++  const copy=confirm("旧版の読書位置・進捗・組版・しおり・お気に入り・統計で新版の記録を上書きしますか？ 本文変更で位置がずれることがあります。\nOK＝引き継ぐ／キャンセル＝新版の記録を維持");
++  if(!confirm("差し替えを確定しますか？\n"+(copy?"旧版の記録を引き継ぎます。":"新版の記録を維持します。")))return;
++  await commitShelf([a],copy?[[b,reading(a)]]:[]);pane.replaceChildren();selectPage(dup);msg.textContent="差し替えました。";
++ }
++ const order=ui(bar,"small");order.style.width="100%";
++ const list=ui(pane,"div");
++ function counts(){
++  order.textContent=chosen.size===2?[...chosen].map((id,i)=>(i?"新版：":"旧版：")+rows.find(r=>r.id===id).filename).join(" → "):"";
++  remove.textContent=chosen.size+"冊を外す";remove.disabled=!chosen.size;replace.disabled=chosen.size!==2;
++ }
++ function draw(){
++  counts();list.replaceChildren();let n=0;
++  for(const r of rows){
++   if(!searchNorm([r.title,r.author,r.filename,r.folder].join(" ")).includes(searchNorm(q.value)))continue;
++   n++;const line=ui(list,"label");line.className="toolRow";
++   const check=ui(line,"input");check.type="checkbox";check.checked=chosen.has(r.id);
++   check.onchange=()=>{if(check.checked)chosen.add(r.id);else chosen.delete(r.id);counts()};
++   ui(line,"strong",r.title+" "+(r.author||""));ui(line,"small",labelFor(r));
++  }
++  if(!n)ui(list,"p","該当する本はありません。");
++ }
++ q.oninput=draw;draw();
++}
++async function payload49(row){
++ if(!row.externalRef)return (libraryDurable?await dbOne("books","readonly",s=>s.get(row.id)):temporaryLibrary.get(row.id))?.blob;
++ await authorizeExternal(row.externalRef);
++ const file=await externalFile(row.externalRef);
++ if(file.size!==row.size||await digestEPUB(file)!==row.externalDigest)throw Error("外部ファイルの変更を検出しました。再指定してください。");
++ return file;
++}
++async function identical(a,b){
++ if(a.size!==b.size||!a.size)return false;
++ const x=await payload49(a),y=await payload49(b);
++ if(x?.size!==a.size||y?.size!==b.size)return false;
++ for(let i=0;i<a.size;i+=524288){
++  const u=new Uint8Array(await x.slice(i,i+524288).arrayBuffer()),v=new Uint8Array(await y.slice(i,i+524288).arrayBuffer());
++  if(!u.length||u.length!==v.length)return false;
++  for(let j=0;j<u.length;j++)if(u[j]!==v[j])return false;
++ }
++ return true;
++}
++function movePage(){
++ ui(pane,"small","取り消せるのはこの起動中、次の取り込み・整理・全リセットまでの直前1回です。");
++ ui(pane,"p","外部フォルダの再指定では同じ内容の本を自動で再分類します。旧登録と新登録が両方残っている場合は以下で整理できます。変更後のフォルダを先に取り込んでください。同じ相対パスで、EPUBの内容が一致する本を整理します。");
++ const paths=new Set();
++ for(const r of libraryRows){
++  const levels=r.folder.split("/");
++  for(let n=1;n<=levels.length;n++)paths.add(levels.slice(0,n).join("/"));
++ }
++ const folders=[...paths].sort(libraryCollator.compare);
++ if(folders.length<2){ui(pane,"p","変更前と変更後のフォルダが必要です。");return}
++ function pick(t){
++  const l=ui(pane,"label",t),s=ui(l,"select");ui(s,"option","選択してください").value="";
++  for(const f of folders)ui(s,"option",f).value=f;return s;
++ }
++ const src=pick("変更前（外す）"),dst=pick("変更後（残す）");
++ const line=ui(pane,"label");line.className="toolRow";
++ const nested=ui(line,"input");nested.type="checkbox";nested.checked=true;ui(line,"span","サブフォルダも含める");
++ ui(pane,"button","一致する本を調べる",async()=>{
++  result.replaceChildren();
++  const from=src.value,to=dst.value,deep=nested.checked;
++  if(!from||!to||from===to)throw Error("異なるフォルダを選んでください。");
++  if(deep&&(from.startsWith(to+"/")||to.startsWith(from+"/")))throw Error("親子関係にある場合はサブフォルダを除外してください。");
++  src.disabled=dst.disabled=nested.disabled=true;
++  let stop=false;
++  const cancel=ui(result,"button","照合を中止");cancel.onclick=()=>{stop=true};
++  function index(root){
++   const map=new Map();
++   for(const r of libraryRows)if(r.folder===root||(deep&&r.folder.startsWith(root+"/"))){
++    const k="/"+path481(r.folder.slice(root.length)+"/"+r.filename);
++    if(!map.has(k))map.set(k,[]);map.get(k).push(r);
++   }
++   return map;
++  }
++  try{
++   const old=index(from),fresh=index(to),pairs=[];
++   let held=0,i=0;
++   for(const [path,rows] of old){
++    if(++i%8===0)await new Promise(resolve=>setTimeout(resolve,0));
++    if(stop)break;
++    msg.textContent="照合 "+i+" / "+old.size;
++    const a=rows[0],hits=fresh.get(path)||[],b=hits[0];
++    if(rows.length!==1||hits.length!==1||!await identical(a,b)){
++     held+=rows.length;ui(result,"div","保留　"+path.slice(1)+"（"+rows.length+"冊）").className="toolRow";continue;
++    }
++    const item=ui(result,"div",path.slice(1));item.className="toolRow";
++    let source=hasReading(a)?"old":"new",select=null;
++    if(hasReading(a)&&hasReading(b)){
++     select=ui(item,"select");
++     const describe=r=>(r.finished?"読了":Math.round(r.progress*100)+"%")+(reading(r).pos?"・第"+(reading(r).pos.chapter+1)+"章":"");
++     ui(select,"option","旧記録を使用　"+describe(a)).value="old";
++     ui(select,"option","新記録を使用　"+describe(b)).value="new";
++     ui(select,"option","この本は保留").value="skip";
++     const rank=r=>r.finished?2:r.progress||0;
++     select.value=rank(a)>rank(b)?"old":rank(a)<rank(b)?"new":"skip";
++    }else ui(item,"small",source==="old"?"旧記録を引き継ぐ":"新しい側を維持");
++    pairs.push({a,b,source,select});
++   }
++   if(stop){result.replaceChildren();msg.textContent="照合を中止しました。";return}
++   msg.textContent="一致 "+pairs.length+"冊 ／ 不一致・未確定 "+held+"冊";
++   if(pairs.length){
++    const apply=ui(result,"button","一致した本を整理",async()=>{
++     const drop=[],changes=[];
++     for(const p of pairs){
++      const value=p.select?p.select.value:p.source;
++      if(value==="skip")continue;
++      drop.push(p.a);changes.push([p.b,mergeReading(p.a,p.b,value==="old")]);
++     }
++     if(!drop.length){msg.textContent="全件保留です。";return}
++     if(!confirm(from+" → "+to+"\n旧登録を外す "+drop.length+"冊（旧記録を引き継ぐ "+pairs.filter(p=>(p.select?p.select.value:p.source)==="old").length+"冊）\n保留 "+(held+pairs.length-drop.length)+"冊。端末の原本は残ります。"))return;
++     await commitShelf(drop,changes);pane.replaceChildren();movePage();msg.textContent=drop.length+"冊を整理しました。";
++    });result.prepend(apply);
++    const note=ui(result,"p","両方に記録があるときは進捗の大きい側を仮選択します。同率は保留です。しおりとお気に入りは両方から引き継ぎます。選択を確認してから整理してください。");result.prepend(note);
++   }
++  }finally{cancel.remove();src.disabled=dst.disabled=nested.disabled=false}
++ });
++ const result=ui(pane,"div");
++ src.onchange=dst.onchange=nested.onchange=()=>{result.replaceChildren();msg.textContent=""};
++}
++function backupPage(){
++ ui(pane,"p","しおり・お気に入り・統計・読書位置・進捗・読了状態・最終読書日時・本ごとの組版を保存します。EPUB本体と移動履歴は含みません。復元前に同じフォルダ構成で本を登録してください。");
++ const build=()=>JSON.stringify({kind:"tategaki-shelf",version:1,date:new Date().toISOString(),items:libraryRows.map(reading)});
++ ui(pane,"p","旧版を開く前にJSONを保存してください。旧版で本棚を修復すると追加記録が失われる場合があります。本棚から外した本の履歴は端末内のみです。");
++ ui(pane,"button","JSONを保存",()=>{
++  const data=build();if(!JSON.parse(data).items.every(validState))throw Error("一部の読書記録に不正な値があります。");area.value=data;
++  const url=URL.createObjectURL(new Blob([data],{type:"application/json"}));
++  const a=ui(pane,"a","");a.download="読書記録_"+new Date().toISOString().slice(0,10)+".json";a.href=url;a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
++  msg.textContent="保存先を確認してください。保存できない場合は下の文字列をコピーできます。";
++ });
++ ui(pane,"p","復元するJSONファイルを選ぶか、文字列を貼り付けてください。");
++ const file=ui(pane,"input");file.type="file";file.accept=".json,application/json,text/plain";
++ const area=ui(pane,"textarea");area.rows=4;area.placeholder="読書記録のJSON";
++ file.onchange=()=>toolRun(async()=>{area.value="";const f=file.files[0];if(f){if(f.size>20000000)throw Error("ファイルが大きすぎます。");area.value=await f.text()}});
++ ui(pane,"button","記録をコピー",async()=>{
++  area.value=build();area.focus();area.select();
++  try{await navigator.clipboard.writeText(area.value);msg.textContent="読書記録をコピーしました。"}
++  catch{area.select();msg.textContent="選択した文字列を手動でコピーしてください。"}
++ });
++ ui(pane,"button","文字列を全選択",()=>{area.focus();area.select()});
++ ui(pane,"button","復元内容を確認",async()=>{
++  const d=JSON.parse(area.value.replace(/^\uFEFF/,""));
++  if(d?.kind!=="tategaki-shelf"||d.version!==1||!Array.isArray(d.items)||!d.items.every(validState)||new Set(d.items.map(x=>x.id)).size!==d.items.length)throw Error("読書記録の形式が正しくありません。");
++  const byID=new Map(libraryRows.map(r=>[r.id,r]));
++  const updates=d.items.filter(x=>byID.has(x.id)).map(x=>[byID.get(x.id),x]);
++  // v4.6 JSON keys end in ::mtime. Never infer a match from a filename alone.
++  function uniqueByPath(list){
++   const map=new Map();
++   for(const x of list){
++    if(!/::[0-9]+$/.test(x.id))continue;
++    const k=key481(x.id.slice(0,x.id.lastIndexOf("::")));
++    map.set(k,map.has(k)?null:x);
++   }
++   return map;
++  }
++  const existing=uniqueByPath(libraryRows),saved=uniqueByPath(d.items),possible=[];
++  for(const [k,x] of saved){
++   const r=existing.get(k);
++   if(x&&r&&!byID.has(x.id))possible.push([r,x]);
++  }
++  const exact=updates.length;
++  if(possible.length&&confirm("パス表記または更新日時が異なる候補 "+possible.length+"冊も復元しますか？\n同一パス・同一サイズで候補が1対1の本です。内容は未照合です。\n"+possible.slice(0,5).map(([r])=>r.folder+"/"+r.filename).join("\n")+"\nキャンセルで完全一致のみ"))updates.push(...possible);
++  const summary="完全一致 "+exact+"冊 ／ 表記・日時違い "+(updates.length-exact)+"冊 ／ 対象外 "+(d.items.length-updates.length)+"冊";
++  msg.textContent=summary;
++  if(!updates.length)return;
++  if(!confirm(summary+"\n選択対象の読書記録を上書きします。未読の記録も反映しますか？"))return;
++  await commitShelf([],updates);msg.textContent=summary+"　復元しました。";
++ });
+ }
++
++// Reading tools. Optional catalog fields keep the existing database version.
++let jumps=[],lastTouch48=0,clock48=0,dirty48=0,jumpLock=false;
++function activeRow(){return libraryRows.find(r=>r.id===lastFileKey)}
++function day48(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
++function extras(r){
++ const a=r?.reader48||{};
++ return {star:!!a.star,marks:a.marks||[],days:a.days||{},done:a.done||"",manual:a.manual||""};
++}
++function validExtra(a){
++ return a===undefined||!!(a&&typeof a.star==="boolean"&&Array.isArray(a.marks)&&
++ a.marks.every(m=>m&&[m.chapter,m.offset].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)&&typeof m.label==="string"&&m.label.length<=240)&&
++ ["","reading","unread"].includes(a.manual)&&typeof a.done==="string"&&(!a.done||/^\d{4}-\d\d-\d\d$/.test(a.done))&&
++ a.days&&typeof a.days==="object"&&!Array.isArray(a.days)&&Object.entries(a.days).every(([k,n])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isSafeInteger(n)&&n>=0&&n<=86400));
++}
++function mergeReading(a,b,old){
++ const state=reading(old?a:b),main=extras(old?a:b),other=extras(old?b:a);
++ const marks=new Map(),days={...main.days};
++ for(const m of [...main.marks,...other.marks])if(!marks.has(m.chapter+"/"+m.offset))marks.set(m.chapter+"/"+m.offset,m);
++ for(const [k,v] of Object.entries(other.days))days[k]=Math.max(days[k]||0,v);
++ state.reader48={...main,star:main.star||other.star,marks:[...marks.values()],days};
++ return state;
++}
++function report48(e){const t="保存できませんでした。"+e.message;if($("libraryOverlay").hidden)toast(t);else $("libraryImportProgress").textContent=t}
++function flush48(){
++ const r=activeRow();clearTimeout(catalogSaveTimer);dirty48=0;
++ if(r)return saveCatalogRow({...r}).catch(report48);
++}
++function tick48(stop=false){
++ const now=Date.now(),r=activeRow();
++ if(r&&clock48&&now>=clock48&&now-clock48<=35000){
++  const secs=Math.floor((Math.min(now,lastTouch48+180000)-clock48)/1000);
++  if(secs>0){
++   const a=extras(r),d=day48(new Date(clock48));
++   r.reader48={...a,days:{...a.days,[d]:Math.min(86400,(a.days[d]||0)+secs)}};
++   dirty48+=secs;
++  }
++ }
++ clock48=stop?0:now;
++ if(r&&(dirty48>=30||stop))flush48();
++}
++function resume48(){
++ if(!book||!$("libraryOverlay").hidden||document.hidden||!$("readingTools").hidden||isModalOpen()||$("readerMenu").classList.contains("visible"))return;
++ if(clock48)tick48();
++ lastTouch48=clock48=Date.now();
++}
++setInterval(()=>{
++ if(!clock48)return;
++ tick48(document.hidden||!$("libraryOverlay").hidden||isModalOpen()||$("readerMenu").classList.contains("visible")||!$("readingTools").hidden);
++},10000);
++window.addEventListener("pagehide",()=>tick48(true));
++document.addEventListener("visibilitychange",()=>{if(document.hidden)tick48(true);else resume48()});
++function chapterLeft(){
++ const tokens=book?.chapters[current.chapter]?.tokens;
++ if(!tokens?.length)return "章の長さを計算中";
++ if(!renderedEnd||renderedEnd.chapter!==current.chapter||renderedEnd.offset>=tokens.length)return "この章の最終ページ";
++ const seen=Math.max(1,renderedEnd.offset-current.offset);
++ const typical=estimatedPageTokenCount(tokens);
++ const per=Math.max(1,Math.round(Math.max(typical*.35,Math.min(typical*1.6,seen))));
++ return "この章は残り約"+Math.ceil((tokens.length-renderedEnd.offset)/per)+"ページ";
++}
++function rememberJump(p){
++ if(p.chapter===current.chapter&&p.offset===current.offset)return;
++ jumps.push({chapter:p.chapter,offset:p.offset});if(jumps.length>50)jumps.shift();
++}
++async function go48(p,back=false){
++ if(!book||!p||jumpLock||progressJumping||turnBusy)return false;
++ const original=book,was={...current},hist=pageStartHistory,idx=pageHistoryIndex,end=renderedEnd;
++ jumpLock=true;
++ try{
++  if(p.chapter>=book.chapters.length||p.offset>=(await ensureTokens(p.chapter)).length)throw Error("この版には指定の位置がありません");
++  if(book!==original)return false;
++  current={chapter:p.chapter,offset:p.offset};pageStartHistory=[{...current}];pageHistoryIndex=0;renderedEnd=null;
++  hideReaderMenu();closeToc();$("readingTools").hidden=true;
++  if(!await renderPage())throw Error("移動先を表示できません");
++  if(back)jumps.pop();else rememberJump(was);
++  return true;
++ }catch(e){
++  if(book===original){current=was;pageStartHistory=hist;pageHistoryIndex=idx;renderedEnd=end}
++  $("readingTools").hidden=true;toast(e.message);return false;
++ }finally{jumpLock=false;resume48()}
++}
++function button48(root,t,action){
++ const b=ui(root,"button",t);b.type="button";
++ b.onclick=async()=>{if(b.disabled)return;b.disabled=true;try{await action()}catch(e){report48(e)}finally{b.disabled=false}};
++ return b;
++}
++async function edit48(r,patch){
++ if(!r||toolBusy||removingFolder||libraryResetting||libraryImporting)throw Error("本棚の更新後にお試しください");
++ const old={...r};
++ Object.assign(r,patch);
++ try{await saveCatalogRow({...r})}catch(e){Object.assign(r,old);throw e}
++ if(!$("libraryOverlay").hidden){renderShelf(false);renderRecentShelf()}
++}
++async function star48(r){const a=extras(r);await edit48(r,{reader48:{...a,star:!a.star}})}
++async function status48(r,target){
++ const done=target==="finished";
++ await edit48(r,{finished:done,lastReadAt:target==="unread"?0:r.lastReadAt||Date.now(),
++ reader48:{...extras(r),manual:done?"":target,done:done?day48():""}});
++}
++function openPanel48(title){
++ tick48(true);hideReaderMenu();$("readingTools").hidden=false;clock48=0;
++ $("readingHeading").textContent=title;
++ const el=$("readingContent");el.replaceChildren();el.scrollTop=0;$("closeReading").focus();return el;
++}
++function closePanel48(){$("readingTools").hidden=true;resume48()}
++$("closeReading").onclick=closePanel48;
++function showMarks48(){
++ const r=activeRow();if(!r)return;
++ const el=openPanel48("しおり"),a=extras(r);
++ ui(el,"strong",r.title);ui(el,"p",chapterName(current.chapter)+"　"+chapterLeft());
++ const exists=a.marks.some(m=>m.chapter===current.chapter&&m.offset===current.offset);
++ if(!exists){
++  const field=ui(el,"input");field.type="text";field.maxLength=80;field.placeholder="しおりの名前（省略可）";
++  button48(el,"ここにしおりを追加",async()=>{
++   const label=field.value.trim()||($("topBand").textContent+$("bottomBand").textContent).replace(/\s+/g," ").trim().slice(0,32)||chapterName(current.chapter).slice(0,80);
++   const marks=[...a.marks,{chapter:current.chapter,offset:current.offset,label}].sort((x,y)=>x.chapter-y.chapter||x.offset-y.offset);
++   await edit48(r,{reader48:{...a,marks}});showMarks48();
++  });
++ }else ui(el,"p","このページにはしおりがあります。");
++ ui(el,"h3","この本のしおり　"+a.marks.length+"件");
++ for(const m of a.marks){
++  const row=ui(el,"div");row.className="mark48";
++  button48(row,(m.chapter+1)+"章　"+m.label,()=>go48(m));
++  button48(row,"削除",async()=>{
++   if(!confirm("しおり「"+m.label+"」を削除しますか？"))return;
++   await edit48(r,{reader48:{...a,marks:a.marks.filter(x=>x!==m)}});showMarks48();
++  });
++ }
++}
++function showStats48(){
++ const el=openPanel48("読書統計"),today=day48(),months=new Map();
++ function month(key){if(!months.has(key))months.set(key,{days:new Set(),titles:new Set(),time:0,done:[]});return months.get(key)}
++ month(today.slice(0,7));let secs=0;
++ for(const r of [...libraryRows,...archives481()]){
++  const a=extras(r);
++  for(const [d,n] of Object.entries(a.days)){
++   const m=month(d.slice(0,7));m.days.add(d);m.titles.add(r.id);m.time+=n;if(d===today)secs+=n;
++  }
++  if(a.done)month(a.done.slice(0,7)).done.push([a.done,r.title]);
++ }
++ function duration(n){return n<60?n+"秒":(n>=3600?Math.floor(n/3600)+"時間":"")+Math.floor(n%3600/60)+"分"}
++ ui(el,"strong","今日　"+duration(secs)+"　｜　本棚の読了　"+libraryRows.filter(r=>shelfReadStatus(r)==="finished").length+"冊");
++ for(const [key,m] of [...months].sort((a,b)=>b[0].localeCompare(a[0]))){
++  ui(el,"h3",key.replace("-","年")+"月　"+duration(m.time));
++  ui(el,"p","読書 "+m.days.size+"日　開いた本 "+m.titles.size+"冊　読了 "+m.done.length+"冊");
++  for(const [d,t] of m.done.sort())ui(el,"div",d.slice(5)+"　"+t).className="toolRow";
++ }
++ ui(el,"p","月別集計にはこの端末でv4.9以降に本棚から外した本も含みます。本文表示時間は概算で、ページを動かさないと約3分で計測を休止します。月別の読了は現在の読了日のある本を数えます。");
++}
++$("quickMarks").onclick=showMarks48;
++$("quickReturn").onclick=()=>go48(jumps[jumps.length-1],true);
++$("quickStar").onclick=async()=>{try{const r=activeRow();if(r){await star48(r);menu48()}}catch(e){report48(e)}};
++$("stats48").onclick=showStats48;
++function menu48(){
++ $("quickStar").textContent=extras(activeRow()).star?"★ 登録済み":"☆ お気に入り";
++ $("quickReturn").disabled=!jumps.length;
++ $("quickMarks").textContent="しおり "+extras(activeRow()).marks.length;
++}
++
+ async function initShelf(){
+  try{libraryDb=await dbOpen();libraryDurable=true;
+@@ -3829,5 +4472,6 @@
+   await dbOne("books","readwrite",s=>s.put(probe));await dbOne("books","readwrite",s=>s.delete(probe.id));
+  }catch(e){console.warn("IndexedDB本棚を使用できません",e);libraryDurable=false;libraryDb=null}
+- await refreshShelf();
++ try{await purge481()}catch(e){console.warn(e)}
++ await refreshShelf();shelfReady=true;
+ }
+ initShelf();
+@@ -3861,6 +4505,7 @@
+       if(r.installing){const worker=r.installing;await new Promise((resolve,reject)=>{const check=()=>{if(worker.state==='installed'||worker.state==='activated')resolve();else if(worker.state==='redundant')reject(Error('更新取得失敗'));};worker.addEventListener('statechange',check);check();});}
+       if(!r.waiting){show('最新版です');return;}
+-      if(typeof busy!=='undefined'&&(busy||turnBusy||libraryImporting)){show('読書・取り込み処理の終了後に再試行してください');return;}
++      if(typeof busy!=='undefined'&&(busy||turnBusy||libraryImporting||toolBusy||removingFolder||libraryResetting||jumpLock||progressJumping)){show('読書・取り込み処理の終了後に再試行してください');return;}
+       if(typeof savePos==='function')savePos();
++      if(typeof flush48==='function')await flush48();
+       applying=true;show('更新を適用中…');r.waiting.postMessage({type:'APPLY_UPDATE'});
+     }catch(e){show(e.message+'（現在の版を維持）');}
+@@ -3873,3 +4518,3 @@
+ </script>
+ </body>
+-</html>
++</html>
+\ No newline at end of file
