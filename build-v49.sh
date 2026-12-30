@@ -23,6 +23,6 @@ echo '58ff90a3195259f9c8a50bcbc3efbd3813ee2ddaa1235890c7dcc0dd19caba08  site/ind
 echo '27873b879f66995ed6eaa9ae28788de1bd7fe9909f4c0f16200e0c26c6c6e4d7  site/sw.js' | sha256sum -c -
 git apply --directory=site --whitespace=nowarn patches/v49.patch
 sed -i "s/^const VERSION = '4.4-PWA.5';/const VERSION = '4.9';/" site/sw.js
-echo 'ef0c5d76ddf60e30ef8b7e3f16b6854cf8ce6ef170da103a0c6358437a2a74f7  site/index.html' | sha256sum -c -
+echo 'b198e2ef42b9dc5903b07485fd23f5a410f696587800bd90695481b8a29aba8f  site/index.html' | sha256sum -c -
 echo '3036405b5a02f6fea7c2a92d0ea083451b6903bd144ffc95a57ee12f26623bc0  site/sw.js' | sha256sum -c -
 touch site/.nojekyll
