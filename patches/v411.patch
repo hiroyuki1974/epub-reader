@@ -1,0 +1,122 @@
+--- a/index.html
++++ b/index.html
+@@ -7,13 +7,13 @@
+ <meta name="theme-color" content="#f5f0e6">
+ <meta name="application-name" content="電子書籍リーダー">
+ <meta name="apple-mobile-web-app-title" content="電子書籍リーダー">
+-<meta name="epub-reader-pwa-version" content="4.10">
++<meta name="epub-reader-pwa-version" content="4.11">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="default">
+ <link rel="manifest" href="./manifest.json">
+ <link rel="apple-touch-icon" href="./icons/icon-192.png">
+ <link rel="icon" type="image/png" href="./icons/icon-192.png">
+-<title>電子書籍リーダー v4.10</title>
++<title>電子書籍リーダー v4.11</title>
+ <!-- Noto Serif CJK JP font subset; copyright 2010-2012 Google Corporation
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ 
+@@ -157,6 +157,15 @@
+  text-align:justify;
+  text-align-last:auto;
+ }
++/* v4.11: Apply the same line-end justification to iPhone vertical writing.
++   With line-break:strict, CSS pushes a base character before punctuation or
++   small kana to the next column, leaving a 1-glyph gap at column end.
++   text-align-last:auto keeps paragraph-final lines naturally short. */
++body[data-device="iphone"][data-layout="vertical"] .band,
++body[data-device="iphone"][data-layout="vertical-one"] .band{
++ text-align:justify;
++ text-align-last:auto;
++}
+ /* v0.15.4: use real DOM boxes, not WebKit's anonymous ruby boxes.  Padding
+    reserves only the reading's column, independent of the control position.
+    Setting --rubyNudge changes the ABSOLUTE position of the visible reading,
+@@ -176,6 +185,12 @@
+    Hiding readings also removes their reserved column, without changing
+    the source token, paragraph, navigation key, or EPUB payload. */
+ .band strong,.previewBand strong{font-weight:700}
++/* v4.11: Keep opening brackets attached to an immediately following ruby box
++   so the opening bracket is not left orphaned at line end. */
++.band .readerKinsokuKeep,.previewBand .readerKinsokuKeep,.turnLayer .readerKinsokuKeep{white-space:nowrap}
++body[data-ruby="off"] .band .readerKinsokuKeep,
++body[data-ruby="off"] .previewBand .readerKinsokuKeep,
++body[data-ruby="off"] .turnLayer .readerKinsokuKeep{white-space:normal}
+ body[data-ruby="off"] .band .fixedRuby,
+ body[data-ruby="off"] .previewBand .fixedRuby{display:inline;white-space:normal;padding-right:0;margin:0}
+ body[data-ruby="off"] .band .fixedRubyBase,
+@@ -1025,7 +1040,7 @@
+   <strong>電子書籍リーダー</strong>
+   <p>本棚からEPUBを選んで読書を始めます。</p>
+   <button id="emptyLoad" class="primary">本棚を開く</button>
+-  <p style="font-size:13px;opacity:.72">v4.10 ｜ 2026-12-30 ｜ DRMなしのEPUB向け</p>
++  <p style="font-size:13px;opacity:.72">v4.11 ｜ 2026-12-30 ｜ DRMなしのEPUB向け</p>
+ </div>
+   </main>
+   <footer id="footer">
+@@ -1051,7 +1066,7 @@
+   </div>
+   <section id="layoutDiagnosisOverlay" hidden aria-label="組版診断結果" role="dialog" aria-modal="true">
+     <div id="layoutDiagnosisCard">
+-      <h2>組版診断（v4.10）</h2>
++      <h2>組版診断（v4.11）</h2>
+       <p>現在のページで上段が途中で終わる理由を確認します。データは端末内で表示するだけで、外部へ送信しません。</p>
+       <pre id="layoutDiagnosisText"></pre>
+       <div class="layoutDiagnosisActions"><button id="layoutDiagnosisCopy" type="button">診断結果をコピー</button><button id="layoutDiagnosisClose" type="button">閉じる</button></div>
+@@ -1071,7 +1086,7 @@
+ <header><strong id="readingHeading"></strong><button id="closeReading">閉じる</button></header><div id="readingContent"></div></section>
+ <section id="libraryOverlay" role="dialog" aria-label="本棚" aria-modal="true">
+   <div id="libraryHead">
+-    <h1>本棚 <small>v4.10</small></h1>
++    <h1>本棚 <small>v4.11</small></h1>
+     <div class="libraryHeadControls">
+       <time id="libraryClock" class="libraryClock" aria-label="現在時刻" role="timer">--:--</time>
+       <details id="libraryInfoMenu" class="libraryInfoMenu">
+@@ -1134,7 +1149,7 @@
+ <div id="sheetBackdrop">
+   <div id="sheet" class="bigPreview" role="dialog" aria-modal="true" aria-label="読書設定">
+     <div id="sheetTop">
+-      <div class="settingRow" style="margin-bottom:8px"><h2 id="sheetTitle">表示設定 <small style="font-weight:normal;font-size:13px">v4.10</small></h2><button class="subtle" id="closeSettings">完了</button></div>
++      <div class="settingRow" style="margin-bottom:8px"><h2 id="sheetTitle">表示設定 <small style="font-weight:normal;font-size:13px">v4.11</small></h2><button class="subtle" id="closeSettings">完了</button></div>
+       <div class="settingRow"><button class="subtle" id="updateApp" type="button">アプリ更新</button><span id="pwa-settings-status" role="status"></span></div>
+       <div id="settingsDeviceStatus" role="group" aria-label="現在時刻と端末情報">
+         <span class="deviceClockCaption">現在時刻</span><strong id="settingsCurrentTime" aria-label="現在時刻">--:--</strong>
+@@ -2247,6 +2262,20 @@
+     if(verticalJapanese&&!t.textCombineGroup&&t.kind==="text"&&/^[0-9]$/.test(t.text||"")){
+       text+=`<span class="readerUprightDigit">${t.html}</span>`;continue;
+     }
++    // v4.11: Keep opening brackets attached to an immediately following ruby
++    // token so inline-block ruby boxes do not orphan the bracket at line end.
++    // Original token count, token offsets and reading position keys are untouched.
++    if(verticalJapanese&&!t.textCombineGroup&&t.kind==="text"&&/^[「『（【〈《〔［｛‘“]$/u.test(t.text||"")){
++      const sameKeepLink=(u,v)=>(u?.noteHref||"")===(v?.noteHref||"")&&(u?.jumpHref||"")===(v?.jumpHref||"")&&(u?.imageHref||"")===(v?.imageHref||"")&&(u?.noteSource||"")===(v?.noteSource||"");
++      let j=i+1;
++      while(j<b&&tokens[j].kind==="text"&&!tokens[j].textCombineGroup&&!tokens[j].paragraphIndentValue&&sameKeepLink(t,tokens[j])&&/^[「『（【〈《〔［｛‘“]$/u.test(tokens[j].text||""))j++;
++      if(j<b&&tokens[j].kind==="ruby"&&!tokens[j].paragraphIndentValue&&sameKeepLink(t,tokens[j])){
++        let kept="";
++        for(let k=i;k<=j;k++)kept+=tokens[k].html;
++        text+=`<span class="readerKinsokuKeep">${kept}</span>`;
++        i=j;continue;
++      }
++    }
+     text+=t.html;
+   }
+   flush(false);
+@@ -2495,7 +2524,7 @@
+       }
+     }
+     let sourceParagraphBreak=false;
+-    if(activeLayout!=="horizontal" && ["boox-go7","boox-palma2"].includes(resolvedDeviceProfile())){
++    if(activeLayout!=="horizontal" && ["boox-go7","boox-palma2","iphone"].includes(resolvedDeviceProfile())){
+       end=avoidJapaneseKinsokuBoundary(tokens,start,end);
+       // In two-band mode, prefer the EPUB's own paragraph boundary when
+       // otherwise only a short tail would be left in the following band.
+@@ -2571,7 +2600,7 @@
+  if(!t)return "本文のページ分割情報がありません。本を開いてから実行してください。";
+  const toPos=p=>p?`${p.chapter+1}章/${p.offset}`:"本の終わり";
+  const labels={"next-spine-does-not-fit":"次の本文ファイルが追加不可","measurement-judged-band-full":"計測上は満杯（本文ファイル途中）","epub-authored-paragraph-boundary":"原本の段落末で切替（短い残りを防止）","book-end":"本の終わり","96-spine-safety-limit":"96ファイル制限","crossed-spine":"次の本文ファイルへ移行","spine-boundary-page-break":"XHTML境界で改ページ（仕様どおり）"};
+- const lines=[`組版診断 v4.10`, `表示端末: ${resolvedDeviceProfile()}`,`組版: ${activeLayout}`,`文字: ${settings.fontSize}px  行間: ${settings.lineHeight}  段落間: ${settings.paragraphGap}px`, `ページ開始: ${toPos(t.start)}`];
++ const lines=[`組版診断 v4.11`, `表示端末: ${resolvedDeviceProfile()}`,`組版: ${activeLayout}`,`文字: ${settings.fontSize}px  行間: ${settings.lineHeight}  段落間: ${settings.paragraphGap}px`, `ページ開始: ${toPos(t.start)}`];
+  for(let i=0;i<t.bands.length;i++){
+   const b=t.bands[i],g=diagnosticGeometry(b.band);
+   lines.push(``,`${i===0?(activeLayout==="vertical"?"上段":"一段"):"下段"}: ${g.textWidth}/${g.boxWidth}px (${g.fillPct}%)`, `表示文字数: ${g.textChars}  幅: ${g.scrollWidth}/${g.clientWidth}`, `結果: ${labels[b.stop]||b.stop}`,`開始→終了: ${toPos(b.start)} → ${toPos(b.end)}`, `処理本文ファイル数: ${b.steps.length}`);
