@@ -1,0 +1,1000 @@
+--- a/index.html
++++ b/index.html
+@@ -7,13 +7,13 @@
+ <meta name="theme-color" content="#f5f0e6">
+ <meta name="application-name" content="電子書籍リーダー">
+ <meta name="apple-mobile-web-app-title" content="電子書籍リーダー">
+-<meta name="epub-reader-pwa-version" content="4.11">
++<meta name="epub-reader-pwa-version" content="4.12">
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-status-bar-style" content="default">
+ <link rel="manifest" href="./manifest.json">
+ <link rel="apple-touch-icon" href="./icons/icon-192.png">
+ <link rel="icon" type="image/png" href="./icons/icon-192.png">
+-<title>電子書籍リーダー v4.11</title>
++<title>電子書籍リーダー v4.12</title>
+ <!-- Noto Serif CJK JP font subset; copyright 2010-2012 Google Corporation
+ SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+ 
+@@ -1019,7 +1019,53 @@
+ body[data-device="boox-go7"] #readingTools{font-size:21px}
+ .libraryFilters{flex-wrap:wrap}
+ #readerMenu>button{min-width:max-content}
+-#readingTools,#libraryOverlay,#shelfTools{top:0;right:0;bottom:0;left:0}
++#readingTools,#libraryOverlay,#shelfTools,#cloudSyncDialog{top:0;right:0;bottom:0;left:0}
++/* v4.12: GitHub cloud reading-record sync bar and settings dialog. */
++#syncBar{display:flex;align-items:center;gap:6px;margin:5px 0 4px;padding:4px 7px;border:1px solid var(--line);border-radius:8px;background:var(--tool);color:var(--ink);min-width:0}
++#shelfSyncBtn,#shelfSyncConfigBtn{flex:none;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap;min-height:32px;padding:4px 9px}
++#shelfSyncBtn{font-size:13px;font-weight:600}
++#shelfSyncConfigBtn{font-size:12px}
++#shelfSyncBtn:disabled,#shelfSyncConfigBtn:disabled{opacity:.48;cursor:default}
++#shelfSyncStatus{flex:1;min-width:0;font-size:12px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
++body[data-device="iphone"] #shelfSyncBtn{font-size:13px;min-height:36px;padding:5px 10px}
++body[data-device="iphone"] #shelfSyncConfigBtn{font-size:12px;min-height:36px;padding:5px 9px}
++body[data-device="iphone"] #shelfSyncStatus{font-size:12px}
++body[data-device="boox-palma2"] #shelfSyncBtn{font-size:14px;min-height:38px;padding:5px 11px}
++body[data-device="boox-palma2"] #shelfSyncConfigBtn{font-size:13px;min-height:38px;padding:5px 10px}
++body[data-device="boox-palma2"] #shelfSyncStatus{font-size:13px}
++body[data-device="boox-go7"] #shelfSyncBtn{font-size:17px;min-height:44px;padding:6px 13px}
++body[data-device="boox-go7"] #shelfSyncConfigBtn{font-size:16px;min-height:44px;padding:6px 12px}
++body[data-device="boox-go7"] #shelfSyncStatus{font-size:16px}
++.libraryInfoPanel .syncInfoArea{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
++.libraryInfoPanel #librarySyncSettings{display:block;width:100%;margin-top:6px;min-height:38px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--tool);color:var(--ink);font-weight:600;cursor:pointer}
++body[data-device="boox-go7"] .libraryInfoPanel #librarySyncSettings{font-size:19px;min-height:48px}
++#cloudSyncDialog{position:fixed;inset:0;z-index:1001;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;padding:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));font:15px/1.55 sans-serif;overflow-wrap:anywhere}
++#cloudSyncDialog[hidden]{display:none!important}
++.syncDialogHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line);max-width:640px;width:100%;margin:0 auto}
++.syncDialogHead h2{margin:0;font-size:17px;line-height:1.3}
++.syncDialogBody{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 2px 24px;max-width:640px;width:100%;margin:0 auto}
++.syncDialogNote{font-size:12px;line-height:1.55;opacity:.85;margin:0 0 12px}
++.syncField{display:block;margin:0 0 11px}
++.syncField span{display:block;font-size:13px;font-weight:600;margin-bottom:4px}
++.syncField small{display:block;font-size:11px;opacity:.76;margin-top:3px}
++.syncField input[type="text"],.syncField input[type="password"]{display:block;width:100%;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:15px;box-sizing:border-box}
++.syncCheckRow{display:flex;align-items:center;gap:9px;margin:12px 0;font-size:14px;cursor:pointer}
++.syncCheckRow input[type="checkbox"]{width:21px;height:21px;flex:none;margin:0}
++.syncDialogActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 10px}
++#cloudSyncDialog button{font:inherit;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--tool);color:var(--ink);cursor:pointer;box-sizing:border-box}
++#cloudSyncDialog button:disabled{opacity:.48;cursor:default}
++#cloudSyncDialog #syncSaveBtn{background:#385b56;border-color:#385b56;color:#fff;font-weight:600}
++body[data-eink="yes"] #cloudSyncDialog #syncSaveBtn{background:#111!important;border-color:#111!important;color:#fff!important}
++body[data-eink="yes"] #syncBar,body[data-eink="yes"] #cloudSyncDialog button,body[data-eink="yes"] #cloudSyncDialog input{border-radius:0}
++#syncDialogStatus{font-size:13px;line-height:1.5;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--tool);color:var(--ink);margin:8px 0 0;min-height:20px;overflow-wrap:anywhere}
++#syncDialogStatus:empty{display:none}
++body[data-device="boox-go7"] #cloudSyncDialog{font-size:19px}
++body[data-device="boox-go7"] .syncDialogHead h2{font-size:22px}
++body[data-device="boox-go7"] .syncField span{font-size:17px}
++body[data-device="boox-go7"] .syncField input[type="text"],body[data-device="boox-go7"] .syncField input[type="password"]{font-size:18px;min-height:48px}
++body[data-device="boox-go7"] #cloudSyncDialog button{font-size:18px;min-height:48px}
++body[data-device="boox-palma2"] #cloudSyncDialog{font-size:16px}
++body[data-device="boox-palma2"] .syncDialogHead h2{font-size:19px}
+ </style>
+ </head>
+ <body data-theme="beige" data-eink="no" data-device="iphone">
+@@ -1040,7 +1086,7 @@
+   <strong>電子書籍リーダー</strong>
+   <p>本棚からEPUBを選んで読書を始めます。</p>
+   <button id="emptyLoad" class="primary">本棚を開く</button>
+-  <p style="font-size:13px;opacity:.72">v4.11 ｜ 2026-12-30 ｜ DRMなしのEPUB向け</p>
++  <p style="font-size:13px;opacity:.72">v4.12 ｜ 2026-12-31 ｜ DRMなしのEPUB向け</p>
+ </div>
+   </main>
+   <footer id="footer">
+@@ -1066,7 +1112,7 @@
+   </div>
+   <section id="layoutDiagnosisOverlay" hidden aria-label="組版診断結果" role="dialog" aria-modal="true">
+     <div id="layoutDiagnosisCard">
+-      <h2>組版診断（v4.11）</h2>
++      <h2>組版診断（v4.12）</h2>
+       <p>現在のページで上段が途中で終わる理由を確認します。データは端末内で表示するだけで、外部へ送信しません。</p>
+       <pre id="layoutDiagnosisText"></pre>
+       <div class="layoutDiagnosisActions"><button id="layoutDiagnosisCopy" type="button">診断結果をコピー</button><button id="layoutDiagnosisClose" type="button">閉じる</button></div>
+@@ -1086,7 +1132,7 @@
+ <header><strong id="readingHeading"></strong><button id="closeReading">閉じる</button></header><div id="readingContent"></div></section>
+ <section id="libraryOverlay" role="dialog" aria-label="本棚" aria-modal="true">
+   <div id="libraryHead">
+-    <h1>本棚 <small>v4.11</small></h1>
++    <h1>本棚 <small>v4.12</small></h1>
+     <div class="libraryHeadControls">
+       <time id="libraryClock" class="libraryClock" aria-label="現在時刻" role="timer">--:--</time>
+       <details id="libraryInfoMenu" class="libraryInfoMenu">
+@@ -1096,7 +1142,12 @@
+            <p id="libraryDeviceSummary">使用端末：確認中…</p>
+            <button id="libraryDeviceSettings" class="subtle" type="button">端末別の表示設定</button>
+            <button id="libraryFullscreen" class="subtle" type="button">⛶ Chrome全画面</button>
+-           <p>ホーム画面から起動できる独立PWAです。本棚・読書位置はこの端末に保存し、端末間では同期しません。BOOXでは外部ファイルを直接参照します。</p>
++           <div class="syncInfoArea" role="group" aria-label="クラウド同期（GitHub）">
++             <strong>クラウド同期（GitHub）</strong>
++             <p id="librarySyncSummary">未設定（オフラインのみ）</p>
++             <button id="librarySyncSettings" type="button">クラウド同期を設定</button>
++           </div>
++           <p>ホーム画面から起動できる独立PWAです。通常は端末内のみで完結し、クラウド同期を設定した場合だけ読書記録をGitHub非公開リポジトリと同期します。EPUB本体は送信しません。BOOXでは外部ファイルを直接参照します。</p>
+           <p>フォルダ選択できない場合は「EPUBを複数選択」を使ってください。書籍データをネットへ送信しません。</p>
+           <div id="libraryStorage" role="status">本棚の保存状態を確認しています…</div>
+           <p>旧版から移行した本は、開くと著者・シリーズ情報が更新されます。EPUB本文は検索対象ではありません。</p>
+@@ -1136,6 +1187,11 @@
+         <button type="button" id="libraryCollapseAll">すべて閉じる</button>
+       </div>
+     </div>
++    <div id="syncBar" role="region" aria-label="クラウド同期">
++      <button type="button" id="shelfSyncBtn" title="GitHub非公開リポジトリと読書記録を同期">↻ 同期</button>
++      <span id="shelfSyncStatus" role="status">未設定</span>
++      <button type="button" id="shelfSyncConfigBtn" title="クラウド同期設定を開く" aria-label="クラウド同期設定を開く">設定</button>
++    </div>
+     <div id="toolEntry"><div id="libraryCount">0冊</div><button id="stats48">読書統計</button><button id="manageOpen">本棚を整理</button></div>
+     <div id="libraryList"><p class="libraryEmpty">本棚は空です。上のボタンからEPUBを追加してください。</p></div>
+     <button type="button" id="libraryMore" hidden>さらに40冊表示</button>
+@@ -1146,10 +1202,41 @@
+ <div class="toolBar"><button data-page="move">名前変更</button><button data-page="dup">重複候補</button><button data-page="list">複数選択</button><button data-page="log">更新結果</button><button data-page="backup">記録の保存・復元</button></div>
+ <div class="toolBar"><small id="bookBytes" style="flex:1"></small><button id="undoLast" disabled>直前を戻す</button></div>
+ <div id="toolStatus" role="status"></div><div id="toolPane"></div></section>
++<section id="cloudSyncDialog" hidden role="dialog" aria-modal="true" aria-labelledby="syncDialogTitle">
++  <div class="syncDialogHead"><h2 id="syncDialogTitle">クラウド同期（GitHub）</h2><button type="button" id="syncDialogClose">閉じる</button></div>
++  <div class="syncDialogBody">
++    <p class="syncDialogNote">GitHub の非公開リポジトリにある 1 つの JSON ファイル経由で、読書位置・進捗・読了・組版・しおり・お気に入り・日別統計のみを同期します。EPUB本体・書影・端末別表示設定は送信しません。未設定時やオフライン時は一切通信しません。</p>
++    <label class="syncField">
++      <span>リポジトリ（owner/repo）</span>
++      <input id="syncRepo" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：hiroyuki1974/epub-reader-sync">
++    </label>
++    <label class="syncField">
++      <span>ブランチ（任意）</span>
++      <input id="syncBranch" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="空欄時はリポジトリの既定ブランチを使用">
++    </label>
++    <label class="syncField">
++      <span>ファイルパス</span>
++      <input id="syncPath" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="reading-sync.json" placeholder="reading-sync.json">
++    </label>
++    <label class="syncField">
++      <span>GitHub Fine-grained Personal Access Token</span>
++      <input id="syncToken" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
++      <small id="syncTokenHint">未保存。端末内専用領域にのみ保存し、バックアップJSON・同期JSON・画面表示には含めません。</small>
++    </label>
++    <label class="syncCheckRow"><input id="syncAuto" type="checkbox" checked><span>自動同期を有効にする（起動時／本棚へ戻ったとき）</span></label>
++    <div class="syncDialogActions">
++      <button type="button" id="syncSaveBtn">設定を保存</button>
++      <button type="button" id="syncTestBtn">接続テスト</button>
++      <button type="button" id="syncRunNowBtn">今すぐ同期</button>
++      <button type="button" id="syncClearBtn">設定を消去</button>
++    </div>
++    <div id="syncDialogStatus" role="status" aria-live="polite"></div>
++  </div>
++</section>
+ <div id="sheetBackdrop">
+   <div id="sheet" class="bigPreview" role="dialog" aria-modal="true" aria-label="読書設定">
+     <div id="sheetTop">
+-      <div class="settingRow" style="margin-bottom:8px"><h2 id="sheetTitle">表示設定 <small style="font-weight:normal;font-size:13px">v4.11</small></h2><button class="subtle" id="closeSettings">完了</button></div>
++      <div class="settingRow" style="margin-bottom:8px"><h2 id="sheetTitle">表示設定 <small style="font-weight:normal;font-size:13px">v4.12</small></h2><button class="subtle" id="closeSettings">完了</button></div>
+       <div class="settingRow"><button class="subtle" id="updateApp" type="button">アプリ更新</button><span id="pwa-settings-status" role="status"></span></div>
+       <div id="settingsDeviceStatus" role="group" aria-label="現在時刻と端末情報">
+         <span class="deviceClockCaption">現在時刻</span><strong id="settingsCurrentTime" aria-label="現在時刻">--:--</strong>
+@@ -2600,7 +2687,7 @@
+  if(!t)return "本文のページ分割情報がありません。本を開いてから実行してください。";
+  const toPos=p=>p?`${p.chapter+1}章/${p.offset}`:"本の終わり";
+  const labels={"next-spine-does-not-fit":"次の本文ファイルが追加不可","measurement-judged-band-full":"計測上は満杯（本文ファイル途中）","epub-authored-paragraph-boundary":"原本の段落末で切替（短い残りを防止）","book-end":"本の終わり","96-spine-safety-limit":"96ファイル制限","crossed-spine":"次の本文ファイルへ移行","spine-boundary-page-break":"XHTML境界で改ページ（仕様どおり）"};
+- const lines=[`組版診断 v4.11`, `表示端末: ${resolvedDeviceProfile()}`,`組版: ${activeLayout}`,`文字: ${settings.fontSize}px  行間: ${settings.lineHeight}  段落間: ${settings.paragraphGap}px`, `ページ開始: ${toPos(t.start)}`];
++ const lines=[`組版診断 v4.12`, `表示端末: ${resolvedDeviceProfile()}`,`組版: ${activeLayout}`,`文字: ${settings.fontSize}px  行間: ${settings.lineHeight}  段落間: ${settings.paragraphGap}px`, `ページ開始: ${toPos(t.start)}`];
+  for(let i=0;i<t.bands.length;i++){
+   const b=t.bands[i],g=diagnosticGeometry(b.band);
+   lines.push(``,`${i===0?(activeLayout==="vertical"?"上段":"一段"):"下段"}: ${g.textWidth}/${g.boxWidth}px (${g.fillPct}%)`, `表示文字数: ${g.textChars}  幅: ${g.scrollWidth}/${g.clientWidth}`, `結果: ${labels[b.stop]||b.stop}`,`開始→終了: ${toPos(b.start)} → ${toPos(b.end)}`, `処理本文ファイル数: ${b.steps.length}`);
+@@ -2879,7 +2966,7 @@
+ // Override legacy onclick so button and edge tap use the same animation.
+ $("nextBtn").onclick=()=>edgeTurn(true);
+ $("prevBtn").onclick=()=>edgeTurn(false);
+-function isModalOpen(){return !$("readingTools").hidden||!$("noteDialogBackdrop").hidden||$("sheetBackdrop").style.display==="block"||$("tocBackdrop").style.display==="block"}
++function isModalOpen(){return !$("readingTools").hidden||!$("cloudSyncDialog").hidden||!$("noteDialogBackdrop").hidden||$("sheetBackdrop").style.display==="block"||$("tocBackdrop").style.display==="block"}
+ function indicator(s){const el=$("pinchIndicator");el.textContent=s;el.style.display="block"}
+ function hideIndicator(){$("pinchIndicator").style.display="none"}
+ function initPinch(e){
+@@ -3199,7 +3286,7 @@
+  if(!r.reader48)return;
+  try{
+   const k=spare481+r.id,a=extras(r);
+-  if(!a.star&&!a.done&&!a.marks.length&&!Object.keys(a.days).length&&!a.manual){localStorage.removeItem(k);return}
++  if(!a.star&&!a.done&&!a.marks.length&&!Object.keys(a.days).length&&!a.manual&&!a.starUpdatedAt&&!a.statusUpdatedAt&&!(a.deletedMarks&&a.deletedMarks.length)){localStorage.removeItem(k);return}
+   localStorage.setItem(k,JSON.stringify({id:r.id,title:r.title,reader48:a,archived}));
+  }catch{ $("libraryImportProgress").textContent="補助記録を保存できません。読書記録をJSONで保存してください。"}
+ }
+@@ -3527,15 +3614,26 @@
+  if(shelfClockTimer!==null){clearInterval(shelfClockTimer);shelfClockTimer=null;}
+ }
+ document.addEventListener("visibilitychange",()=>{
+- if(!document.hidden && !$("libraryOverlay").hidden)updateShelfClock();
++ if(!document.hidden && !$("libraryOverlay").hidden){
++  updateShelfClock();
++  if(typeof maybeAutoCloudSync==="function")maybeAutoCloudSync("shelf");
++ }
+ });
+-function showLibrary(){hideReaderMenu();tick48(true);$("libraryInfoMenu").open=false;$("libraryOverlay").hidden=false;startShelfClock();$("libraryClose").disabled=!book;
++function showLibrary(){
++ const returningFromBook=$("libraryOverlay").hidden&&!!book;
++ hideReaderMenu();
++ const flushed=tick48(true);
++ $("libraryInfoMenu").open=false;$("libraryOverlay").hidden=false;startShelfClock();$("libraryClose").disabled=!book;
+  if(!libraryImporting){$("libraryFolderHint").hidden=true;$("libraryImportBar").hidden=true;clearTimeout(importInfoTimer)}
+- refreshShelf()}
++ Promise.resolve(flushed).then(()=>refreshShelf()).then(()=>{
++  if(typeof maybeAutoCloudSync==="function")maybeAutoCloudSync(returningFromBook?"close-book":"shelf");
++ });
++}
+ function hideLibrary(){if(!book)return;
+  const r=activeRow();
+  if(r&&extras(r).manual==="unread"){
+-  r.reader48={...extras(r),manual:""};r.lastReadAt=Date.now();flush48();
++  const now=Date.now();
++  r.reader48={...extras(r),manual:"",statusUpdatedAt:now};r.lastReadAt=now;flush48();
+  }
+  $("libraryOverlay").hidden=true;stopShelfClock();resume48()}
+ $("libraryClose").onclick=hideLibrary;
+@@ -3954,7 +4052,7 @@
+   }
+    const b=await parseEPUB(file);if(deletedShelfIds.has(id))return;
+    const a=extras(r),d=day48();
+-   r.reader48={...a,manual:a.manual==="unread"?"":a.manual,days:{...a.days,[d]:a.days[d]||0}};
++   r.reader48={...a,manual:a.manual==="unread"?"":a.manual,...(a.manual==="unread"?{statusUpdatedAt:Date.now()}:{}),days:{...a.days,[d]:a.days[d]||0}};
+    const firstPage=loadBook(b,id);$("libraryOverlay").hidden=true;stopShelfClock();await firstPage;
+   let meta={};try{meta=opfMetadata(b.opf||parseXML("<metadata/>"),data.filename)}catch{}
+   Object.assign(r,{title:b.title||r.title,author:meta.author||r.author,series:meta.series||r.series,
+@@ -4000,8 +4098,10 @@
+  if(libraryImporting||!lastFileKey||!book)return;
+  const r=libraryRows.find(x=>x.id===lastFileKey);if(!r)return;
+  if(r.reader48?.manual==="unread")return;
++ const now=Date.now();
+  r.progress=fractionAtPosition(current);
+- if(r.progress<.99&&r.reader48?.manual==="reading")r.reader48={...r.reader48,manual:""};
++ r.lastReadAt=Math.max(r.lastReadAt||0,now);
++ if(r.progress<.99&&r.reader48?.manual==="reading")r.reader48={...extras(r),manual:"",statusUpdatedAt:now};
+  if(r.progress>=.995&&!r.finished&&!r.reader48?.manual){r.finished=true;r.reader48={...extras(r),done:day48()}}
+  clearTimeout(catalogSaveTimer);
+  catalogSaveTimer=setTimeout(()=>{if(!libraryRows.includes(r)||lastFileKey!==r.id)return;const updated={...r};saveCatalogRow(updated).catch(e=>console.warn("読書進捗を保存できません",e))},500);
+@@ -4373,14 +4473,34 @@
+ let jumps=[],lastTouch48=0,clock48=0,dirty48=0,jumpLock=false;
+ function activeRow(){return libraryRows.find(r=>r.id===lastFileKey)}
+ function day48(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
++const MAX_DELETED_MARKS412=200;
++function validTs412(n){return Number.isSafeInteger(n)&&n>=0&&n<=8640000000000000}
++function cleanDeletedMarks412(list){
++ if(!Array.isArray(list))return [];
++ const map=new Map();
++ for(const x of list){
++  if(!x||typeof x.key!=="string"||!/^\d+\/\d+$/.test(x.key)||!validTs412(x.deletedAt))continue;
++  const prev=map.get(x.key);
++  if(prev===undefined||x.deletedAt>prev)map.set(x.key,x.deletedAt);
++ }
++ return [...map.entries()].map(([key,deletedAt])=>({key,deletedAt})).sort((a,b)=>b.deletedAt-a.deletedAt||a.key.localeCompare(b.key)).slice(0,MAX_DELETED_MARKS412);
++}
+ function extras(r){
+  const a=r?.reader48||{};
+- return {star:!!a.star,marks:a.marks||[],days:a.days||{},done:a.done||"",manual:a.manual||""};
++ const out={star:!!a.star,marks:Array.isArray(a.marks)?a.marks:[],days:a.days&&typeof a.days==="object"&&!Array.isArray(a.days)?a.days:{},done:a.done||"",manual:a.manual||""};
++ if(validTs412(a.starUpdatedAt)&&a.starUpdatedAt>0)out.starUpdatedAt=a.starUpdatedAt;
++ if(validTs412(a.statusUpdatedAt)&&a.statusUpdatedAt>0)out.statusUpdatedAt=a.statusUpdatedAt;
++ const dm=cleanDeletedMarks412(a.deletedMarks);
++ if(dm.length)out.deletedMarks=dm;
++ return out;
+ }
+ function validExtra(a){
+  return a===undefined||!!(a&&typeof a.star==="boolean"&&Array.isArray(a.marks)&&
+- a.marks.every(m=>m&&[m.chapter,m.offset].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)&&typeof m.label==="string"&&m.label.length<=240)&&
++ a.marks.every(m=>m&&[m.chapter,m.offset].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)&&typeof m.label==="string"&&m.label.length<=240&&(m.createdAt===undefined||validTs412(m.createdAt)))&&
+  ["","reading","unread"].includes(a.manual)&&typeof a.done==="string"&&(!a.done||/^\d{4}-\d\d-\d\d$/.test(a.done))&&
++ (a.starUpdatedAt===undefined||validTs412(a.starUpdatedAt))&&
++ (a.statusUpdatedAt===undefined||validTs412(a.statusUpdatedAt))&&
++ (a.deletedMarks===undefined||(Array.isArray(a.deletedMarks)&&a.deletedMarks.length<=500&&a.deletedMarks.every(x=>x&&typeof x.key==="string"&&/^\d+\/\d+$/.test(x.key)&&validTs412(x.deletedAt))))&&
+  a.days&&typeof a.days==="object"&&!Array.isArray(a.days)&&Object.entries(a.days).every(([k,n])=>/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isSafeInteger(n)&&n>=0&&n<=86400));
+ }
+ function mergeReading(a,b,old){
+@@ -4388,7 +4508,8 @@
+  const marks=new Map(),days={...main.days};
+  for(const m of [...main.marks,...other.marks])if(!marks.has(m.chapter+"/"+m.offset))marks.set(m.chapter+"/"+m.offset,m);
+  for(const [k,v] of Object.entries(other.days))days[k]=Math.max(days[k]||0,v);
+- state.reader48={...main,star:main.star||other.star,marks:[...marks.values()],days};
++ const deletedMarks=cleanDeletedMarks412([...(main.deletedMarks||[]),...(other.deletedMarks||[])]);
++ state.reader48={...main,star:main.star||other.star,marks:[...marks.values()],days,...(deletedMarks.length?{deletedMarks}:{})};
+  return state;
+ }
+ function report48(e){const t="保存できませんでした。"+e.message;if($("libraryOverlay").hidden)toast(t);else $("libraryImportProgress").textContent=t}
+@@ -4407,7 +4528,7 @@
+   }
+  }
+  clock48=stop?0:now;
+- if(r&&(dirty48>=30||stop))flush48();
++ if(r&&(dirty48>=30||stop))return flush48();
+ }
+ function resume48(){
+  if(!book||!$("libraryOverlay").hidden||document.hidden||!$("readingTools").hidden||isModalOpen()||$("readerMenu").classList.contains("visible"))return;
+@@ -4466,11 +4587,15 @@
+  editing49++;try{await saveCatalogRow({...r})}catch(e){Object.assign(r,old);throw e}finally{editing49--}
+  if(!$("libraryOverlay").hidden){renderShelf(false);renderRecentShelf()}
+ }
+-async function star48(r){const a=extras(r);await edit48(r,{reader48:{...a,star:!a.star}})}
++async function star48(r){
++ const a=extras(r);
++ const now=Math.max(Date.now(),(a.starUpdatedAt||0)+1);
++ await edit48(r,{reader48:{...a,star:!a.star,starUpdatedAt:now}});
++}
+ async function status48(r,target){
+- const done=target==="finished";
+- await edit48(r,{finished:done,lastReadAt:target==="unread"?0:r.lastReadAt||Date.now(),
+- reader48:{...extras(r),manual:done?"":target,done:done?day48():""}});
++ const done=target==="finished",a=extras(r),now=Math.max(Date.now(),(a.statusUpdatedAt||0)+1);
++ await edit48(r,{finished:done,lastReadAt:target==="unread"?0:r.lastReadAt||now,
++ reader48:{...a,manual:done?"":target,done:done?day48():"",statusUpdatedAt:now}});
+ }
+ function openPanel48(title){
+  tick48(true);hideReaderMenu();$("readingTools").hidden=false;clock48=0;
+@@ -4489,8 +4614,14 @@
+   button48(el,"ここにしおりを追加",async()=>{
+    const label=field.value.trim()||($("topBand").textContent+$("bottomBand").textContent).replace(/\s+/g," ").trim().slice(0,32)||chapterName(current.chapter).slice(0,80);
+    const cur=extras(r);if(cur.marks.some(x=>x.chapter===current.chapter&&x.offset===current.offset))return;
+-   const marks=[...cur.marks,{chapter:current.chapter,offset:current.offset,label}].sort((x,y)=>x.chapter-y.chapter||x.offset-y.offset);
+-   await edit48(r,{reader48:{...cur,marks}});if(!$("readingTools").hidden)showMarks48();
++   const key=current.chapter+"/"+current.offset;
++   const prevDel=(cur.deletedMarks||[]).find(x=>x.key===key)?.deletedAt||0;
++   const createdAt=Math.max(Date.now(),prevDel+1);
++   const marks=[...cur.marks,{chapter:current.chapter,offset:current.offset,label,createdAt}].sort((x,y)=>x.chapter-y.chapter||x.offset-y.offset);
++   const deletedMarks=cleanDeletedMarks412((cur.deletedMarks||[]).filter(x=>x.key!==key));
++   const nextExtra={...cur,marks};
++   if(deletedMarks.length)nextExtra.deletedMarks=deletedMarks;else delete nextExtra.deletedMarks;
++   await edit48(r,{reader48:nextExtra});if(!$("readingTools").hidden)showMarks48();
+   });
+  }else ui(el,"p","このページにはしおりがあります。");
+  ui(el,"h3","この本のしおり　"+a.marks.length+"件");
+@@ -4499,7 +4630,12 @@
+   button48(row,(m.chapter+1)+"章　"+m.label,()=>go48(m));
+   button48(row,"削除",async()=>{
+    if(!confirm("しおり「"+m.label+"」を削除しますか？"))return;
+-   const cur=extras(r);await edit48(r,{reader48:{...cur,marks:cur.marks.filter(x=>x!==m)}});if(!$("readingTools").hidden)showMarks48();
++   const cur=extras(r);
++   const key=m.chapter+"/"+m.offset;
++   const deletedAt=Math.max(Date.now(),(m.createdAt||0)+1);
++   const deletedMarks=cleanDeletedMarks412([...(cur.deletedMarks||[]),{key,deletedAt}]);
++   const nextExtra={...cur,marks:cur.marks.filter(x=>!(x.chapter===m.chapter&&x.offset===m.offset)),deletedMarks};
++   await edit48(r,{reader48:nextExtra});if(!$("readingTools").hidden)showMarks48();
+   });
+  }
+ }
+@@ -4533,6 +4669,635 @@
+  $("quickMarks").textContent="しおり "+extras(activeRow()).marks.length;
+ }
+ 
++// v4.12: GitHub private-repository reading-record sync (auto + 1-tap).
++// Offline-first: zero network traffic when unconfigured or offline.
++// Token is stored exclusively in a dedicated localStorage key and never placed in sync JSON, backups, logs, or DOM.
++const SYNC_CONFIG_KEY="tategaki2-cloud-sync-config-v412";
++const SYNC_TOKEN_KEY="tategaki2-cloud-sync-token-v412";
++const SYNC_DEFAULT_PATH="reading-sync.json";
++const SYNC_AUTO_COOLDOWN_MS=60000;
++let syncBusy412=false,lastSyncAttempt412=0,lastSyncStatusText412="";
++
++function normalizeRepo412(raw){
++ let v=String(raw||"").trim().replace(/^https?:\/\/github\.com\//i,"").replace(/\.git$/i,"").replace(/^\/+|\/+$/g,"");
++ if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(v))return "";
++ return v;
++}
++function normalizeSyncPath412(raw){
++ let v=String(raw||"").trim().replace(/\\/g,"/").replace(/^\/+|\/+$/g,"");
++ if(!v)v=SYNC_DEFAULT_PATH;
++ const segs=v.split("/").filter(Boolean);
++ if(!segs.length||segs.some(s=>s==="."||s===".."))return "";
++ return segs.join("/");
++}
++function loadSyncConfig412(){
++ let cfg=null;
++ try{cfg=JSON.parse(localStorage.getItem(SYNC_CONFIG_KEY)||"null")}catch{}
++ const repo=normalizeRepo412(cfg?.repo);
++ const branch=typeof cfg?.branch==="string"?cfg.branch.trim():"";
++ const path=normalizeSyncPath412(cfg?.path)||SYNC_DEFAULT_PATH;
++ const autoSync=cfg&&typeof cfg.autoSync==="boolean"?cfg.autoSync:true;
++ const lastSyncAt=validTs412(cfg?.lastSyncAt)?cfg.lastSyncAt:0;
++ return {repo,branch,path,autoSync,lastSyncAt};
++}
++function loadSyncToken412(){
++ try{return String(localStorage.getItem(SYNC_TOKEN_KEY)||"").trim()}catch{return ""}
++}
++function isSyncConfigured412(){
++ const cfg=loadSyncConfig412();
++ return !!(cfg.repo&&loadSyncToken412());
++}
++function saveSyncSettings412(cfg,newToken){
++ const clean={
++  repo:normalizeRepo412(cfg.repo),
++  branch:String(cfg.branch||"").trim(),
++  path:normalizeSyncPath412(cfg.path)||SYNC_DEFAULT_PATH,
++  autoSync:!!cfg.autoSync,
++  lastSyncAt:validTs412(cfg.lastSyncAt)?cfg.lastSyncAt:0
++ };
++ localStorage.setItem(SYNC_CONFIG_KEY,JSON.stringify(clean));
++ if(typeof newToken==="string"&&newToken.trim()){
++  localStorage.setItem(SYNC_TOKEN_KEY,newToken.trim());
++ }
++}
++function clearSyncSettings412(){
++ try{localStorage.removeItem(SYNC_CONFIG_KEY)}catch{}
++ try{localStorage.removeItem(SYNC_TOKEN_KEY)}catch{}
++ lastSyncAttempt412=0;
++ lastSyncStatusText412="";
++}
++function syncTimeLabel412(ts=Date.now()){
++ return new Date(ts).toLocaleTimeString("ja-JP",{hour:"2-digit",minute:"2-digit",hour12:false});
++}
++function setSyncStatus412(text,dialogText){
++ lastSyncStatusText412=text;
++ const el=$("shelfSyncStatus");if(el)el.textContent=text;
++ if(dialogText!==undefined){
++  const d=$("syncDialogStatus");if(d)d.textContent=dialogText;
++ }
++ updateSyncSummary412();
++}
++function updateSyncSummary412(){
++ const configured=isSyncConfigured412();
++ const cfg=loadSyncConfig412();
++ const sum=$("librarySyncSummary");
++ if(sum){
++  if(!configured)sum.textContent="未設定（オフラインのみ）";
++  else sum.textContent=`${cfg.repo}（${cfg.autoSync?"自動同期ON":"手動のみ"}）`;
++ }
++ const btn=$("shelfSyncBtn");
++ if(btn){
++  btn.disabled=syncBusy412;
++  btn.textContent=syncBusy412?"同期中…":"↻ 同期";
++ }
++ const st=$("shelfSyncStatus");
++ if(st&&!syncBusy412){
++  if(!configured)st.textContent="未設定";
++  else if(!navigator.onLine)st.textContent="オフライン待機";
++  else if(lastSyncStatusText412)st.textContent=lastSyncStatusText412;
++  else if(cfg.lastSyncAt)st.textContent="前回同期 "+syncTimeLabel412(cfg.lastSyncAt);
++  else st.textContent="同期待機";
++ }
++}
++function utf8ToBase64412(str){
++ const bytes=new TextEncoder().encode(str);
++ let bin="";const chunk=0x8000;
++ for(let i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode(...bytes.subarray(i,i+chunk));
++ return btoa(bin);
++}
++function base64ToUtf8412(b64){
++ const bin=atob(String(b64||"").replace(/\s+/g,""));
++ const bytes=new Uint8Array(bin.length);
++ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
++ return new TextDecoder("utf-8").decode(bytes);
++}
++function encodeGitHubPath412(path){
++ return path.split("/").map(encodeURIComponent).join("/");
++}
++function ghHeaders412(token,hasBody=false){
++ const h={
++  "Accept":"application/vnd.github+json",
++  "Authorization":"Bearer "+token,
++  "X-GitHub-Api-Version":"2022-11-28"
++ };
++ if(hasBody)h["Content-Type"]="application/json";
++ return h;
++}
++function makeSyncError412(message,opts={}){
++ const err=Error(message);
++ Object.assign(err,opts);
++ return err;
++}
++async function ghFetchJson412(url,opts,token){
++ let res;
++ try{
++  res=await fetch(url,{...opts,cache:"no-store",headers:ghHeaders412(token,!!opts.body)});
++ }catch{
++  throw makeSyncError412("通信できません。ネットワーク接続を確認してください。",{networkError:true});
++ }
++ if(res.status===401||res.status===403){
++  throw makeSyncError412("認証エラー（HTTP "+res.status+"）：トークンまたはリポジトリの権限（Contents: Read and write）を確認してください。",{status:res.status,authError:true});
++ }
++ if(res.status===404)return {status:404,json:null};
++ if(res.status===409)return {status:409,json:null};
++ let json=null;
++ try{json=await res.json()}catch{}
++ if(!res.ok){
++  const detail=typeof json?.message==="string"?json.message.slice(0,120):"";
++  throw makeSyncError412("GitHub APIエラー（HTTP "+res.status+(detail?"："+detail:"")+"）",{status:res.status});
++ }
++ return {status:res.status,json};
++}
++function hasSyncRecord412(s){
++ const a=s.reader48||{};
++ return !!(s.pos||s.layout||s.progress>0||s.lastReadAt>0||s.finished||
++  a.star||a.starUpdatedAt||a.manual||a.statusUpdatedAt||a.done||
++  (a.marks&&a.marks.length)||(a.deletedMarks&&a.deletedMarks.length)||
++  (a.days&&Object.keys(a.days).length));
++}
++function sanitizeExtra412(a){
++ const base=extras({reader48:a});
++ const days={};
++ for(const k of Object.keys(base.days).sort()){
++  const n=base.days[k];
++  if(/^\d{4}-\d\d-\d\d$/.test(k)&&Number.isSafeInteger(n)&&n>=0&&n<=86400)days[k]=n;
++ }
++ const marks=base.marks.map(m=>{
++  const item={chapter:m.chapter,offset:m.offset,label:String(m.label||"").slice(0,240)};
++  if(validTs412(m.createdAt)&&m.createdAt>0)item.createdAt=m.createdAt;
++  return item;
++ }).sort((x,y)=>x.chapter-y.chapter||x.offset-y.offset);
++ const out={star:!!base.star,marks,days,done:base.done||"",manual:base.manual||""};
++ if(base.starUpdatedAt)out.starUpdatedAt=base.starUpdatedAt;
++ if(base.statusUpdatedAt)out.statusUpdatedAt=base.statusUpdatedAt;
++ if(base.deletedMarks&&base.deletedMarks.length)out.deletedMarks=cleanDeletedMarks412(base.deletedMarks);
++ return out;
++}
++function buildSyncItem412(meta,state){
++ const item={
++  id:String(meta.id),
++  folder:String(meta.folder||""),
++  filename:String(meta.filename||""),
++  size:Number.isSafeInteger(meta.size)&&meta.size>=0?meta.size:0,
++  progress:Number.isFinite(state.progress)?Math.max(0,Math.min(1,state.progress)):0,
++  finished:!!state.finished,
++  lastReadAt:validTs412(state.lastReadAt)?state.lastReadAt:0,
++  layout:["horizontal","vertical","vertical-one"].includes(state.layout)?state.layout:null,
++  pos:state.pos&&[state.pos.chapter,state.pos.offset].every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e9)?{chapter:state.pos.chapter,offset:state.pos.offset}:null,
++  reader48:sanitizeExtra412(state.reader48)
++ };
++ if(typeof meta.externalDigest==="string"&&meta.externalDigest)item.externalDigest=meta.externalDigest;
++ return item;
++}
++function validateSyncPayload412(d){
++ if(!d||d.kind!=="tategaki-cloud-sync"||d.version!==1||!Array.isArray(d.items))return false;
++ if(d.days!==undefined){
++  if(!d.days||typeof d.days!=="object"||Array.isArray(d.days))return false;
++  for(const [k,n] of Object.entries(d.days)){
++   if(!/^\d{4}-\d\d-\d\d$/.test(k)||!Number.isSafeInteger(n)||n<0||n>86400)return false;
++  }
++ }
++ const seen=new Set();
++ for(const x of d.items){
++  if(!validState(x))return false;
++  if(typeof x.folder!=="string"||typeof x.filename!=="string"||!Number.isSafeInteger(x.size)||x.size<0)return false;
++  if(x.externalDigest!==undefined&&typeof x.externalDigest!=="string")return false;
++  if(seen.has(x.id))return false;
++  seen.add(x.id);
++ }
++ return true;
++}
++function syncDigestCompatible412(a,b){
++ return !(a.externalDigest&&b.externalDigest&&a.externalDigest!==b.externalDigest);
++}
++function matchSyncItems412(localRows,remoteItems){
++ const matches=[],matchedLocal=new Set(),matchedRemote=new Set();
++ const localById=new Map(localRows.map(r=>[r.id,r]));
++ // 1. Exact registered ID match (skip if externalDigest conflicts)
++ for(const rem of remoteItems){
++  const loc=localById.get(rem.id);
++  if(loc&&syncDigestCompatible412(loc,rem)){
++   matches.push([loc,rem]);matchedLocal.add(loc.id);matchedRemote.add(rem.id);
++  }
++ }
++ function uniqueMap(list,keyFn,skipSet){
++  const map=new Map();
++  for(const x of list){
++   if(skipSet.has(x.id))continue;
++   const k=keyFn(x);if(!k)continue;
++   map.set(k,map.has(k)?null:x);
++  }
++  return map;
++ }
++ const folderFileSize=x=>typeof x.filename==="string"&&x.filename&&Number.isSafeInteger(x.size)&&x.size>0
++  ?key481([path481(x.folder||""),x.filename.normalize("NFC"),x.size].join("::")):null;
++ const fileSizeOnly=x=>typeof x.filename==="string"&&x.filename&&Number.isSafeInteger(x.size)&&x.size>0
++  ?x.filename.normalize("NFC")+"::"+x.size:null;
++ // 2. 1-to-1 folder + filename + size match
++ const locFolder=uniqueMap(localRows,folderFileSize,matchedLocal);
++ const remFolder=uniqueMap(remoteItems,folderFileSize,matchedRemote);
++ for(const [k,rem] of remFolder){
++  const loc=locFolder.get(k);
++  if(rem&&loc&&!matchedLocal.has(loc.id)&&!matchedRemote.has(rem.id)&&syncDigestCompatible412(loc,rem)){
++   matches.push([loc,rem]);matchedLocal.add(loc.id);matchedRemote.add(rem.id);
++  }
++ }
++ // 3. 1-to-1 filename + size match (ambiguous duplicates or digest conflicts are skipped)
++ const locFile=uniqueMap(localRows,fileSizeOnly,matchedLocal);
++ const remFile=uniqueMap(remoteItems,fileSizeOnly,matchedRemote);
++ for(const [k,rem] of remFile){
++  const loc=locFile.get(k);
++  if(rem&&loc&&!matchedLocal.has(loc.id)&&!matchedRemote.has(rem.id)&&syncDigestCompatible412(loc,rem)){
++   matches.push([loc,rem]);matchedLocal.add(loc.id);matchedRemote.add(rem.id);
++  }
++ }
++ return {matches,matchedLocal,matchedRemote};
++}
++function mergeSyncStates412(localState,remoteState){
++ const lEx=sanitizeExtra412(localState.reader48),rEx=sanitizeExtra412(remoteState.reader48);
++ // Reading position / progress / finished / layout / lastReadAt: newer lastReadAt wins (tie: higher progress)
++ const localWinsRead=localState.lastReadAt>remoteState.lastReadAt||(localState.lastReadAt===remoteState.lastReadAt&&localState.progress>=remoteState.progress);
++ const rw=localWinsRead?localState:remoteState;
++ const ro=localWinsRead?remoteState:localState;
++ const rwEx=localWinsRead?lEx:rEx;
++ const roEx=localWinsRead?rEx:lEx;
++ let pos=rw.pos||(rw.lastReadAt===ro.lastReadAt&&rw.progress===ro.progress?ro.pos:null);
++ let progress=rw.progress;
++ let lastReadAt=rw.lastReadAt;
++ let layout=rw.layout||(rw.lastReadAt===ro.lastReadAt?ro.layout:null);
++ let finished=rw.finished;
++ let manual=rwEx.manual;
++ let done=rwEx.done;
++
++ // Manual status & finished: compare statusUpdatedAt; fallback safely when neither has timestamp
++ const lSt=lEx.statusUpdatedAt||0,rSt=rEx.statusUpdatedAt||0;
++ let statusUpdatedAt=0;
++ if(lSt>0||rSt>0){
++  const localWinsStatus=lSt>rSt||(lSt===rSt&&localWinsRead);
++  const sw=localWinsStatus?localState:remoteState;
++  const swEx=localWinsStatus?lEx:rEx;
++  statusUpdatedAt=Math.max(lSt,rSt);
++  if(statusUpdatedAt>=lastReadAt){
++   manual=swEx.manual;
++   if(sw.finished){finished=true;done=swEx.done||done;manual=""}
++   else if(swEx.manual==="unread"){finished=false;done="";lastReadAt=0;manual="unread"}
++   else if(swEx.manual==="reading"){finished=false;done="";manual="reading"}
++   else{finished=sw.finished;done=swEx.done}
++  }
++ }else if(localState.lastReadAt===0&&remoteState.lastReadAt===0&&localState.progress===0&&remoteState.progress===0){
++  finished=localState.finished||remoteState.finished;
++  manual=finished?"":(lEx.manual||rEx.manual);
++  done=lEx.done||rEx.done;
++ }
++
++ // Star (favorite): newer starUpdatedAt wins; fallback to OR for legacy records without timestamps
++ const lStarAt=lEx.starUpdatedAt||0,rStarAt=rEx.starUpdatedAt||0;
++ let star,starUpdatedAt=0;
++ if(lStarAt>0||rStarAt>0){
++  if(lStarAt>rStarAt){star=lEx.star;starUpdatedAt=lStarAt}
++  else if(rStarAt>lStarAt){star=rEx.star;starUpdatedAt=rStarAt}
++  else{star=lEx.star||rEx.star;starUpdatedAt=lStarAt}
++ }else{
++  star=lEx.star||rEx.star;
++ }
++
++ // Marks + tombstones (deletedMarks): compare createdAt vs deletedAt
++ const delMap=new Map();
++ for(const d of [...(lEx.deletedMarks||[]),...(rEx.deletedMarks||[])]){
++  const prev=delMap.get(d.key);
++  if(prev===undefined||d.deletedAt>prev)delMap.set(d.key,d.deletedAt);
++ }
++ const markMap=new Map();
++ for(const m of [...lEx.marks,...rEx.marks]){
++  const key=m.chapter+"/"+m.offset;
++  const prev=markMap.get(key);
++  if(!prev||(m.createdAt||0)>(prev.createdAt||0))markMap.set(key,m);
++ }
++ const mergedMarks=[];
++ for(const [key,m] of markMap){
++  const delAt=delMap.has(key)?delMap.get(key):-1;
++  const createdAt=m.createdAt||0;
++  if(delAt>=createdAt)continue;
++  mergedMarks.push(m);
++  if(delMap.has(key))delMap.delete(key);
++ }
++ mergedMarks.sort((x,y)=>x.chapter-y.chapter||x.offset-y.offset);
++ const mergedDeleted=cleanDeletedMarks412([...delMap.entries()].map(([key,deletedAt])=>({key,deletedAt})));
++
++ // Daily reading seconds: Math.max per day
++ const days={};
++ for(const k of new Set([...Object.keys(lEx.days),...Object.keys(rEx.days)]).values()){
++  days[k]=Math.min(86400,Math.max(lEx.days[k]||0,rEx.days[k]||0));
++ }
++
++ const mergedExtra=sanitizeExtra412({
++  star,marks:mergedMarks,days,done,manual,
++  ...(starUpdatedAt?{starUpdatedAt}:{}),
++  ...(statusUpdatedAt?{statusUpdatedAt}:{}),
++  ...(mergedDeleted.length?{deletedMarks:mergedDeleted}:{})
++ });
++ return {id:localState.id,progress,finished,lastReadAt,layout,pos,reader48:mergedExtra};
++}
++function canonicalSyncContent412(payload){
++ const items=[...(payload.items||[])].map(x=>buildSyncItem412(x,x)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
++ const days={};
++ for(const k of Object.keys(payload.days||{}).sort())days[k]=payload.days[k];
++ return JSON.stringify({kind:"tategaki-cloud-sync",version:1,items,days});
++}
++function localStateSignature412(state){
++ return JSON.stringify({
++  progress:Number.isFinite(state.progress)?Math.max(0,Math.min(1,state.progress)):0,
++  finished:!!state.finished,
++  lastReadAt:validTs412(state.lastReadAt)?state.lastReadAt:0,
++  layout:["horizontal","vertical","vertical-one"].includes(state.layout)?state.layout:null,
++  pos:state.pos?{chapter:state.pos.chapter,offset:state.pos.offset}:null,
++  reader48:sanitizeExtra412(state.reader48)
++ });
++}
++async function fetchRemoteSyncFile412(cfg,token){
++ const base=`https://api.github.com/repos/${cfg.repo}/contents/${encodeGitHubPath412(cfg.path)}`;
++ const url=cfg.branch?base+"?ref="+encodeURIComponent(cfg.branch):base;
++ const res=await ghFetchJson412(url,{method:"GET"},token);
++ if(res.status===404)return {exists:false,sha:null,data:null};
++ const meta=res.json;
++ if(!meta||meta.type!=="file"||typeof meta.sha!=="string")throw makeSyncError412("同期ファイルの形式が不正です。");
++ let contentB64=typeof meta.content==="string"?meta.content:"";
++ if(!contentB64||meta.encoding!=="base64"){
++  const blobUrl=`https://api.github.com/repos/${cfg.repo}/git/blobs/${encodeURIComponent(meta.sha)}`;
++  const blobRes=await ghFetchJson412(blobUrl,{method:"GET"},token);
++  if(blobRes.status!==200||typeof blobRes.json?.content!=="string")throw makeSyncError412("大容量同期ファイルの取得に失敗しました。");
++  contentB64=blobRes.json.content;
++ }
++ let parsed;
++ try{parsed=JSON.parse(base64ToUtf8412(contentB64).replace(/^\uFEFF/,""))}
++ catch{throw makeSyncError412("同期JSONを解析できません。ファイル内容を確認してください。")}
++ if(!validateSyncPayload412(parsed))throw makeSyncError412("同期JSONの形式が不正です。");
++ return {exists:true,sha:meta.sha,data:parsed};
++}
++async function putRemoteSyncFile412(cfg,token,payloadObj,remoteSha){
++ const url=`https://api.github.com/repos/${cfg.repo}/contents/${encodeGitHubPath412(cfg.path)}`;
++ const text=JSON.stringify(payloadObj,null,2);
++ const body={
++  message:"Sync reading records ("+new Date().toISOString()+")",
++  content:utf8ToBase64412(text)
++ };
++ if(remoteSha)body.sha=remoteSha;
++ if(cfg.branch)body.branch=cfg.branch;
++ const res=await ghFetchJson412(url,{method:"PUT",body:JSON.stringify(body)},token);
++ if(res.status===409)return {conflict:true};
++ return {conflict:false,sha:res.json?.content?.sha||null};
++}
++async function applyMergedLocalChanges412(localUpdates){
++ if(!localUpdates.length)return 0;
++ if(libraryResetting||libraryImporting||removingFolder||applying49)return 0;
++ const updatedMap=new Map(),posChangedActive=new Set();
++ for(const [r,merged] of localUpdates){
++  const cur=reading(r);
++  if(localStateSignature412(cur)===localStateSignature412(merged))continue;
++  // Preserve every local catalog field including BOOX externalRef/externalDigest/externalMtime.
++  const nextRow={...r,reader48:merged.reader48,progress:merged.progress,lastReadAt:merged.lastReadAt,finished:merged.finished};
++  updatedMap.set(r.id,{row:nextRow,state:merged});
++  if(r.id===lastFileKey&&(JSON.stringify(cur.pos)!==JSON.stringify(merged.pos)||cur.layout!==merged.layout))posChangedActive.add(r.id);
++ }
++ if(!updatedMap.size)return 0;
++ const before=new Map();
++ function writeLS(k,v){
++  before.set(k,localStorage.getItem(k));
++  if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);
++ }
++ try{
++  for(const [id,{state}] of updatedMap){
++   writeLS(posPrefix+id,state.pos?JSON.stringify({chapter:state.pos.chapter,offset:state.pos.offset}):null);
++   writeLS(BOOK_LAYOUT_PREFIX+id,state.layout);
++  }
++  if(libraryDurable){
++   await new Promise((resolve,reject)=>{
++    const tx=libraryDb.transaction("catalog","readwrite");
++    tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error||Error("同期データの保存が中断されました"));
++    const cat=tx.objectStore("catalog");
++    for(const {row} of updatedMap.values())cat.put(row);
++   });
++  }else{
++   for(const [id,{row}] of updatedMap){
++    const old=temporaryLibrary.get(id);
++    if(old)temporaryLibrary.set(id,{...old,...row});
++   }
++  }
++ }catch(e){
++  for(const [k,v] of before)try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch{}
++  throw e;
++ }
++ for(const {row} of updatedMap.values())save481(row);
++ libraryRows=libraryRows.map(r=>updatedMap.has(r.id)?updatedMap.get(r.id).row:r);
++ if(lastFileKey&&posChangedActive.has(lastFileKey)){
++  clearTimeout(catalogSaveTimer);lastFileKey="";renderSerial++;book=null;$("libraryClose").disabled=true;
++  $("topBand").replaceChildren();$("bottomBand").replaceChildren();$("empty").style.display="";
++ }
++ renderRecentShelf();renderShelf(false);
++ return updatedMap.size;
++}
++function buildMergedSyncPlan412(remoteData){
++ const remoteItems=remoteData?.items||[];
++ const {matches,matchedLocal,matchedRemote}=matchSyncItems412(libraryRows,remoteItems);
++ const localUpdates=[],mergedItems=[];
++ for(const [loc,rem] of matches){
++  const merged=mergeSyncStates412(reading(loc),rem);
++  localUpdates.push([loc,merged]);
++  // Keep remote record id/folder stable so multi-device matching stays 1-to-1 without duplicates.
++  const outMeta={id:rem.id,folder:rem.folder,filename:rem.filename||loc.filename,size:rem.size||loc.size,externalDigest:rem.externalDigest||loc.externalDigest};
++  if(hasSyncRecord412(merged))mergedItems.push(buildSyncItem412(outMeta,merged));
++ }
++ // Preserve remote-only books untouched so device-specific books never lose records.
++ for(const rem of remoteItems){
++  if(!matchedRemote.has(rem.id))mergedItems.push(buildSyncItem412(rem,rem));
++ }
++ // Add local-only books only when they actually have reading records (keeps JSON compact).
++ for(const loc of libraryRows){
++  if(matchedLocal.has(loc.id))continue;
++  const st=reading(loc);
++  if(hasSyncRecord412(st))mergedItems.push(buildSyncItem412(loc,st));
++ }
++ mergedItems.sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
++ const itemDaysSum={};
++ for(const it of mergedItems){
++  for(const [d,n] of Object.entries(it.reader48.days||{})){
++   itemDaysSum[d]=Math.min(86400,(itemDaysSum[d]||0)+n);
++  }
++ }
++ const remoteDays=remoteData?.days||{};
++ const mergedDays={};
++ for(const d of [...new Set([...Object.keys(itemDaysSum),...Object.keys(remoteDays)])].sort()){
++  mergedDays[d]=Math.min(86400,Math.max(itemDaysSum[d]||0,remoteDays[d]||0));
++ }
++ const payload={kind:"tategaki-cloud-sync",version:1,updatedAt:new Date().toISOString(),items:mergedItems,days:mergedDays};
++ return {localUpdates,payload};
++}
++async function runCloudSync412({manual=false,fromDialog=false}={}){
++ if(!shelfReady)return false;
++ if(syncBusy412)return false;
++ const cfg=loadSyncConfig412(),token=loadSyncToken412();
++ if(!cfg.repo||!token){
++  if(manual&&!fromDialog)openCloudSyncDialog412();
++  else setSyncStatus412("未設定",fromDialog?"リポジトリとトークンを設定してください。":undefined);
++  return false;
++ }
++ if(!navigator.onLine){
++  setSyncStatus412("オフライン待機",fromDialog?"オフラインのため待機中です。オンライン復帰後に再試行できます。":undefined);
++  return false;
++ }
++ if(libraryImporting||libraryResetting||removingFolder||applying49||toolBusy){
++  if(manual)setSyncStatus412("本棚処理後に再試行",fromDialog?"本棚の処理が終わってから同期してください。":undefined);
++  return false;
++ }
++ syncBusy412=true;
++ lastSyncAttempt412=Date.now();
++ setSyncStatus412("同期中…",fromDialog?"GitHubと同期しています…":undefined);
++ updateSyncDialogButtons412();
++ try{
++  let appliedCount=0,pushed=false,retriedConflict=false;
++  for(let attempt=0;attempt<2;attempt++){
++   const remote=await fetchRemoteSyncFile412(cfg,token);
++   const plan=buildMergedSyncPlan412(remote.data);
++   const needsPush=!remote.exists||canonicalSyncContent412(plan.payload)!==canonicalSyncContent412(remote.data);
++   if(needsPush){
++    const putRes=await putRemoteSyncFile412(cfg,token,plan.payload,remote.sha);
++    if(putRes.conflict){
++     if(attempt===0){retriedConflict=true;continue}
++     throw makeSyncError412("他端末との同時更新が競合しました。少し待ってから再度同期してください。",{status:409});
++    }
++    pushed=true;
++   }
++   appliedCount=await applyMergedLocalChanges412(plan.localUpdates);
++   break;
++  }
++  const now=Date.now();
++  saveSyncSettings412({...cfg,lastSyncAt:now});
++  const time=syncTimeLabel412(now);
++  const shortStatus=appliedCount>0?`同期完了 ${time}（反映${appliedCount}冊）`:pushed?`同期完了 ${time}`:`変更なし ${time}`;
++  const detailStatus=appliedCount>0
++   ?`同期完了（${time}）：ローカルへ ${appliedCount}冊反映${pushed?"・GitHubへ送信済み":""}${retriedConflict?"（競合を自動再統合）":""}。`
++   :pushed
++   ?`同期完了（${time}）：GitHubへ送信しました${retriedConflict?"（競合を自動再統合）":""}。`
++   :`変更なし（${time}）：最新状態です。`;
++  setSyncStatus412(shortStatus,fromDialog?detailStatus:undefined);
++  return true;
++ }catch(e){
++  const msgText=e?.message||"同期に失敗しました。";
++  const shortMsg=e?.authError?"認証エラー（設定を確認）":e?.networkError?"オフライン待機":"同期エラー";
++  setSyncStatus412(shortMsg,fromDialog?msgText:undefined);
++  return false;
++ }finally{
++  syncBusy412=false;
++  updateSyncSummary412();
++  updateSyncDialogButtons412();
++ }
++}
++function maybeAutoCloudSync(reason="shelf"){
++ if(!shelfReady||syncBusy412)return;
++ if(!isSyncConfigured412())return;
++ const cfg=loadSyncConfig412();
++ if(!cfg.autoSync)return;
++ if(!navigator.onLine){updateSyncSummary412();return}
++ if(reason!=="close-book"&&Date.now()-lastSyncAttempt412<SYNC_AUTO_COOLDOWN_MS)return;
++ void runCloudSync412({manual:false,fromDialog:false});
++}
++function updateSyncDialogButtons412(){
++ for(const id of ["syncSaveBtn","syncTestBtn","syncRunNowBtn","syncClearBtn"]){
++  const b=$(id);if(b)b.disabled=syncBusy412;
++ }
++}
++function refreshSyncTokenHint412(){
++ const hasToken=!!loadSyncToken412();
++ $("syncToken").value="";
++ $("syncToken").placeholder=hasToken?"設定済み（変更時のみ入力）":"github_pat_...";
++ $("syncTokenHint").textContent=hasToken
++  ?"トークン設定済み（端末内専用に保存）。変更する場合のみ入力してください。バックアップJSON・同期JSON・画面表示には含まれません。"
++  :"未保存。端末内専用領域にのみ保存し、バックアップJSON・同期JSON・画面表示には含めません。";
++}
++function openCloudSyncDialog412(){
++ const cfg=loadSyncConfig412();
++ $("syncRepo").value=cfg.repo;
++ $("syncBranch").value=cfg.branch;
++ $("syncPath").value=cfg.path||SYNC_DEFAULT_PATH;
++ $("syncAuto").checked=cfg.autoSync;
++ refreshSyncTokenHint412();
++ $("syncDialogStatus").textContent="";
++ updateSyncDialogButtons412();
++ $("cloudSyncDialog").hidden=false;
++}
++function closeCloudSyncDialog412(){
++ $("syncToken").value="";
++ $("cloudSyncDialog").hidden=true;
++ updateSyncSummary412();
++}
++function readSyncDialogDraft412(){
++ const repo=normalizeRepo412($("syncRepo").value);
++ if(!repo)throw makeSyncError412("リポジトリは owner/repo 形式で入力してください（例：hiroyuki1974/epub-reader-sync）。");
++ const branch=$("syncBranch").value.trim();
++ const path=normalizeSyncPath412($("syncPath").value);
++ if(!path)throw makeSyncError412("ファイルパスが正しくありません（例：reading-sync.json）。");
++ const enteredToken=$("syncToken").value.trim();
++ const token=enteredToken||loadSyncToken412();
++ if(!token)throw makeSyncError412("GitHub Fine-grained Personal Access Token を入力してください。");
++ return {cfg:{repo,branch,path,autoSync:$("syncAuto").checked,lastSyncAt:loadSyncConfig412().lastSyncAt},token,enteredToken};
++}
++$("librarySyncSettings").onclick=()=>{$("libraryInfoMenu").open=false;openCloudSyncDialog412()};
++$("shelfSyncConfigBtn").onclick=openCloudSyncDialog412;
++$("shelfSyncBtn").onclick=()=>runCloudSync412({manual:true,fromDialog:false});
++$("syncDialogClose").onclick=closeCloudSyncDialog412;
++$("cloudSyncDialog").addEventListener("keydown",e=>{e.stopPropagation();if(e.key==="Escape")closeCloudSyncDialog412()});
++$("syncSaveBtn").onclick=()=>{
++ try{
++  const {cfg,enteredToken}=readSyncDialogDraft412();
++  saveSyncSettings412(cfg,enteredToken);
++  $("syncRepo").value=cfg.repo;
++  $("syncPath").value=cfg.path;
++  refreshSyncTokenHint412();
++  setSyncStatus412(navigator.onLine?"設定保存済み":"オフライン待機","クラウド同期設定を保存しました。");
++ }catch(e){$("syncDialogStatus").textContent=e.message}
++};
++$("syncTestBtn").onclick=async()=>{
++ if(syncBusy412)return;
++ let draft;
++ try{draft=readSyncDialogDraft412()}catch(e){$("syncDialogStatus").textContent=e.message;return}
++ if(!navigator.onLine){$("syncDialogStatus").textContent="オフラインのため接続テストできません。オンラインでお試しください。";return}
++ syncBusy412=true;updateSyncDialogButtons412();
++ $("syncDialogStatus").textContent="GitHubへ接続テスト中…";
++ try{
++  const repoRes=await ghFetchJson412(`https://api.github.com/repos/${draft.cfg.repo}`,{method:"GET"},draft.token);
++  if(repoRes.status===404)throw makeSyncError412("リポジトリが見つかりません。リポジトリ名とトークンの対象リポジトリ設定を確認してください。");
++  const base=`https://api.github.com/repos/${draft.cfg.repo}/contents/${encodeGitHubPath412(draft.cfg.path)}`;
++  const fileUrl=draft.cfg.branch?base+"?ref="+encodeURIComponent(draft.cfg.branch):base;
++  const fileRes=await ghFetchJson412(fileUrl,{method:"GET"},draft.token);
++  if(fileRes.status===404)$("syncDialogStatus").textContent="接続成功：リポジトリにアクセスできました（同期ファイルは初回同期時に作成されます）。";
++  else $("syncDialogStatus").textContent="接続成功：リポジトリと既存の同期ファイルを確認しました。";
++ }catch(e){
++  $("syncDialogStatus").textContent=e.message||"接続テストに失敗しました。";
++ }finally{
++  syncBusy412=false;updateSyncSummary412();updateSyncDialogButtons412();
++ }
++};
++$("syncRunNowBtn").onclick=async()=>{
++ if(syncBusy412)return;
++ try{
++  const {cfg,enteredToken}=readSyncDialogDraft412();
++  saveSyncSettings412(cfg,enteredToken);
++  $("syncRepo").value=cfg.repo;$("syncPath").value=cfg.path;
++  refreshSyncTokenHint412();
++ }catch(e){$("syncDialogStatus").textContent=e.message;return}
++ await runCloudSync412({manual:true,fromDialog:true});
++};
++$("syncClearBtn").onclick=()=>{
++ if(syncBusy412)return;
++ if(!confirm("この端末のクラウド同期設定とトークンを消去しますか？\n（GitHub上の同期ファイルと端末内の本棚・読書記録は消えません）"))return;
++ clearSyncSettings412();
++ $("syncRepo").value="";$("syncBranch").value="";$("syncPath").value=SYNC_DEFAULT_PATH;$("syncAuto").checked=true;
++ refreshSyncTokenHint412();
++ setSyncStatus412("未設定","クラウド同期設定を消去しました。");
++};
++window.addEventListener("offline",updateSyncSummary412);
++window.addEventListener("online",updateSyncSummary412);
++
+ async function initShelf(){
+  try{libraryDb=await dbOpen();libraryDurable=true;
+   const probe={id:"__shelf_test__",title:"",blob:new Blob(["ok"])};
+@@ -4540,6 +5305,8 @@
+  }catch(e){console.warn("IndexedDB本棚を使用できません",e);libraryDurable=false;libraryDb=null}
+  try{await purge481()}catch(e){console.warn(e)}
+  await refreshShelf();shelfReady=true;
++ updateSyncSummary412();
++ if(!$("libraryOverlay").hidden)maybeAutoCloudSync("startup");
+ }
+ initShelf();
+ // The bookshelf is the startup screen when no book has been opened.
